@@ -486,7 +486,7 @@ function home(){
  const f=FILTERS.find(x=>x[0]===filt)[1];
  const list=sorted().filter(d=>d.status!=='adopted'&&f(d));
  const happy=DOGS.filter(d=>d.status==='adopted');
- const hp=sorted().filter(d=>d.top).slice(0,3);
+ const hp=['nefeli','monica','pepsi'].map(s=>DOGS.find(d=>d.slug===s)).filter(Boolean);
  return `<section class="hero"><svg class="paws" aria-hidden="true">${[[8,20],[22,70],[48,12],[70,60],[90,25],[60,88]].map(([x,y])=>`<use href="#paw" x="${x}%" y="${y}%" width="46" height="46"/>`).join('')}</svg>
  <div class="wrap"><div><h1>${t('name')}</h1><p style="font-size:21px;font-weight:800">${t('tagline')}</p><p>${t('intro')}</p><p class="dream">${t('dream')}</p>
  <div class="ctaRow"><a class="btn" href="#catalog"><svg><use href="#paw"/></svg>${t('meet')}</a><a class="btn ghost" href="#help"><svg><use href="#heart"/></svg>${t('helpUs')}</a></div></div>
