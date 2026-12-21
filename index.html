@@ -550,7 +550,7 @@ function mission(){
  </div></section>`;
 }
 
-const ibans=(o,ref)=>`<p class="note">${t('hRefFood')}</p><div class="iban desc"><span><small>${t('descLbl')}</small>${t('descVal')}</span><button class="copy" data-c="${t('descVal')}">${t('copy')}</button></div>${o.accounts.map(([b,i])=>`<div class="iban"><span><small>${esc(tx(b))}</small>${esc(i)}</span><button class="copy" data-c="${esc(i)}">${t('copy')}</button></div>`).join('')}
+const ibans=(o,ref)=>`<p class="note">${t('hRefFood')}</p>${o.accounts.map(([b,i])=>`<div class="iban"><span><small>${esc(tx(b))}</small>${esc(i)}</span><button class="copy" data-c="${esc(i)}">${t('copy')}</button></div>`).join('')}<div class="iban desc"><span><small>${t('descLbl')}</small>${t('descVal')}</span><button class="copy" data-c="${t('descVal')}">${t('copy')}</button></div>
  <p><b>${t('holder')}:</b> ${esc(o.holder)}</p>${ref?`<div class="iban"><span><small>${t('ref')}</small>${esc(ref)}</span><button class="copy" data-c="${esc(ref)}">${t('copy')}</button></div>`:''}`;
 
 const ppCard=(title,price,how,icon,photo,qty)=>`<div class="pp">${photo?`<img src="${photo}" alt="" loading="lazy">`:`<span class="ico"><svg><use href="#${icon}"/></svg></span>`}<div><h3>${title}</h3><p class="ppPrice">${price}</p>${qty?`<p class="bagNote">${t('bagNote')}</p><div class="qty" data-n="1"><span>${t('bags')}</span><button type="button" data-q="-1" aria-label="−">−</button><b class="qn">1</b><button type="button" data-q="1" aria-label="+">+</button><span class="qt">${t('bagTotal',BAG_PRICE)}</span></div><p class="qh">${t('bagHow',BAG_PRICE)}</p>`:`<p>${how}</p>`}<a class="btn coral" href="${PAYPAL}">${t('ppBtn')}</a></div></div>`;
