@@ -132,6 +132,7 @@ nav a:hover,nav a.on{background:var(--sun);color:var(--sunInk)}
 .goals div{background:rgba(255,255,255,.08);border-radius:18px;padding:18px}
 .goals b{display:block;font-family:Comfortaa,sans-serif;font-size:18px;margin-bottom:4px}
 /* help */
+.intro{text-align:center;max-width:720px;margin:0 auto clamp(28px,4vw,48px)}.intro img{width:130px;height:130px;border-radius:50%;box-shadow:0 8px 24px -8px rgba(70,45,20,.35);margin-bottom:14px}.intro h1{font-size:clamp(26px,3.6vw,38px)}.intro p{margin:0 auto .5em;font-size:18px}.intro .trust{font-size:15.5px;color:var(--soft);font-weight:700}
 #cal{scroll-margin-top:130px}
 .acc2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;margin-bottom:18px}.acc2>.acc{margin:0}@media(max-width:760px){.acc2{grid-template-columns:1fr}}
 .acc.bold{background:#c43a24;border-color:#c43a24;color:#fff}.acc.bold h2{font-size:28px!important}.acc.bold .iban{color:#2b1d14;background:#fffbf4;border-color:transparent}.acc.bold .iban small{color:#6d5a4b}.acc.bold .copy{border-color:#2b1d14;color:#2b1d14}
@@ -243,7 +244,7 @@ footer a{font-weight:800}
 </svg>
 
 <header class="top"><div class="wrap">
- <a class="brand" href="#dogs"><!-- LOGO: replace this svg with <img src="images/logo.png" alt="" width="40" height="40"> once uploaded -->
+ <a class="brand" href="#donate"><!-- LOGO: replace this svg with <img src="images/logo.png" alt="" width="40" height="40"> once uploaded -->
   <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffcf4a"/><use href="#paw" x="7" y="7" width="26" height="26" style="color:#2b1d14"/></svg>
   <span data-t="name"></span></a>
  <nav id="nav"></nav>
@@ -404,6 +405,9 @@ const T={
  gfm:['Η καμπάνια μας ανοίγει σύντομα','Our campaign opens soon'],gfmGo:['Στήριξε την καμπάνια','Support the campaign'],donateNow:['Κάνε δωρεά τώρα','Donate now'],
  wEnd:['Θέλουμε να κάνουμε πραγματικές αλλαγές, για ένα καλύτερο αύριο — για αυτά και για όσα θα έρθουν.','We want to make real changes for a better future — for them, and for the ones still to come.'],
  // help
+ introName:['Φίλοι Αδέσποτων Κομοτηνής','Friends of Strays Komotini'],
+ introTxt:['Είμαστε μια μικρή ομάδα εθελοντών που φροντίζει τα αδέσποτα της Κομοτηνής, στη Βόρεια Ελλάδα. 🐾','We are a small team of volunteers caring for the strays of Komotini, in Northern Greece. 🐾'],
+ introTrust:['Οι δωρεές σου πάνε κατευθείαν στα pet shop που ταΐζουν και θεραπεύουν τα ζωάκια μας.','Your donation goes straight to the pet shops that feed and treat our animals.'],
  hT:['Βοηθήστε μας να τα βοηθήσουμε!','Help us help them!'],
  calT:['Ημερολόγιο 2027','Calendar 2027'],calTxt:['12 μήνες με τα σκυλάκια μας, με ένα όμορφο απόφθεγμα για κάθε μήνα. Ένα δώρο για εσένα ή για κάποιον που αγαπάς.','12 months with our dogs, and a lovely quote for every month. A gift for you or for someone you love.'],calPrice:['12€ το ένα · 2 για 20€','€12 each · 2 for €20'],calNote:['Όλα τα έσοδα πηγαίνουν σε τροφή και θεραπείες για τα σκυλάκια και γατάκια του καταφυγίου.','All proceeds go to food and treatments for the shelter\'s dogs and cats.'],calBtn:['Κράτησε το δικό σου','Reserve yours'],calHow:['Συμπλήρωσε τη φόρμα και θα σου δείξει πώς να πληρώσεις. Παραλαβή στην Κομοτηνή ή αποστολή σε όλη την Ελλάδα.','Fill in the form and it will show you how to pay. Pickup in Komotini or delivery anywhere in Greece.'],hFood:['Δώρισε τροφή','Donate to feed'],hFoodIntro:['Οι δωρεές πηγαίνουν απευθείας στο pet shop της Αντιγόνης Μουχτάρη, που μας παραχωρεί την τροφή για τα αδέσποτα ζωάκια.','Donations go directly to the pet shop of Antigoni Mouchtari, which provides food for our strays and rescues.'],hRefFood:['Απαραίτητο: γράψτε στην αιτιολογία κατάθεσης «ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ». Αλλιώς το pet shop δεν θα ξέρει για ποιον είναι η δωρεά και δεν θα πάει στον λογαριασμό μας.','Description is required: please write "FOR FRIENDS OF STRAYS OF KOMOTINI". Otherwise the pet shop won\'t know who the donation is for, and it won\'t go to our tab.'],irisNote:['Για μεταφορά με IRIS, ενημερώστε μας με μήνυμα στο {n} για τη μεταφορά σας (με την αιτιολογία ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ).','If you send via IRIS, please let us know with a message to {n} (with the description FRIENDS OF STRAYS OF KOMOTINI).'],hMeds:['Δωρεά για ειδική τροφή και θεραπείες','Donate for special food and treatments'],hMedsIntro:['Οι δωρεές πηγαίνουν απευθείας στο Pet Shop Farmalin του Τζοσκούν Αχμέτ, όπου αγοράζονται τα φάρμακα για τα αδέσποτα ζωάκια μας.','Donations go directly to the pet shop Farmalin by Amet Tzoskoyn, which provides meds and treatments for our strays and rescues.'],hMedsNote:['Για τις θεραπείες και την ειδική τροφή που δεν καλύπτει ο Δήμος — και είναι πολλές.','For the treatments and special food that the municipality doesn\'t cover — and there are many.'],
  hRef:['Γράψτε στην αιτιολογία κατάθεσης: «Φίλοι Αδέσποτων Κομοτηνής»','Description (required): "Filoi adespoton Komotini" or "Friends of strays Komotini"'],
@@ -569,7 +573,7 @@ function rerenderGod(box){const f=box.dataset.fixed;box.outerHTML=godBox(f?DOGS.
 document.body.addEventListener('change',e=>{const sel=e.target.closest('[data-gdog]');if(sel){G.slug=sel.value;rerenderGod(sel.closest('.gbox'))}});
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-grole],[data-gmode],[data-gm]');if(!b)return;
  if(b.dataset.grole)G.role=b.dataset.grole;if(b.dataset.gmode)G.mode=b.dataset.gmode;if(b.dataset.gm)G.months=Math.min(24,Math.max(1,G.months+(+b.dataset.gm)));rerenderGod(b.closest('.gbox'))});
-function help(){return `<section class="band"><div class="wrap" style="max-width:1180px"><div class="dhero"><div><h1>${t('hT')}</h1><p style="font-size:19px">${t('hIntro')}</p></div><img src="images/hero-bowl.webp" alt="${t('altBowl')}"></div>
+function help(){return `<section class="band"><div class="wrap" style="max-width:1180px"><div class="intro"><img src="images/logo.png" alt="${t('introName')}"><h1>${t('introName')}</h1><p>${t('introTxt')}</p><p class="trust">${t('introTrust')}</p></div><div class="dhero"><div><h2 style="font-size:clamp(28px,4vw,44px)">${t('hT')}</h2><p style="font-size:19px">${t('hIntro')}</p></div><img src="images/hero-bowl.webp" alt="${t('altBowl')}"></div>
 
  ${SHOW_CAL?`
  <div class="acc" id="cal"><div class="calCard"><div class="calMock"><span class="calNail"></span><span class="calStr" style="transform:rotate(62deg)"></span><span class="calStr" style="transform:rotate(-62deg)"></span><div class="calRings"></div><div class="calPage"><img class="cov" src="images/calendar-cover.webp" alt="${t('calT')}"><div class="fade"></div><img class="lg" src="images/logo.png" alt=""><div class="tt"><small>Calendar 2027</small><b>Ημερολόγιο 2027</b></div></div></div>
@@ -608,7 +612,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const NAV=[['donate','nHelp'],['catalog','nDogs'],['shelter','nMission'],['faq','nFaq'],['contact','nContact']];
 let cur=null;
 function render(){
- let h=location.hash.slice(1)||'dogs';if(h==='donate')h='help';let jump=null;if(h==='calendar'){h='help';jump='cal'}if(h==='shelter')h='mission';
+ let h=location.hash.slice(1)||'help';if(h==='donate')h='help';let jump=null;if(h==='calendar'){h='help';jump='cal'}if(h==='shelter')h='mission';
  let view=h.startsWith('dog-')?'dog':(['mission','help','faq','contact'].includes(h)?h:'home');
  cur=view==='dog'?DOGS.find(d=>'dog-'+d.slug===h):null;
  if(view==='dog'&&!cur)view='home';
