@@ -133,6 +133,7 @@ nav a:hover,nav a.on{background:var(--sun);color:var(--sunInk)}
 .goals b{display:block;font-family:Comfortaa,sans-serif;font-size:18px;margin-bottom:4px}
 /* help */
 #cal{scroll-margin-top:130px}
+.acc2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;margin-bottom:18px}.acc2>.acc{margin:0}.acc2 .acc *{overflow-wrap:anywhere}@media(max-width:760px){.acc2{grid-template-columns:1fr}}
 .calCard{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:30px;align-items:center}
 @media(max-width:640px){.calCard{grid-template-columns:1fr}.calMock{max-width:230px;margin:0 auto}}
 .calMock{position:relative;padding-top:40px}
@@ -572,9 +573,11 @@ function help(){return `<section class="band"><div class="wrap" style="max-width
  ${SHOW_CAL?`
  <div class="acc" id="cal"><div class="calCard"><div class="calMock"><span class="calNail"></span><span class="calStr" style="transform:rotate(62deg)"></span><span class="calStr" style="transform:rotate(-62deg)"></span><div class="calRings"></div><div class="calPage"><img class="cov" src="images/calendar-cover.webp" alt="${t('calT')}"><div class="fade"></div><img class="lg" src="images/logo.png" alt=""><div class="tt"><small>Calendar 2027</small><b>Ημερολόγιο 2027</b></div></div></div>
  <div><h2 style="font-size:24px">${t('calT')}</h2><p>${t('calTxt')}</p><p class="calPrice">${t('calPrice')}</p><a class="btn coral" href="${CAL_FORM}" target="_blank" rel="noopener">${t('calBtn')}</a><p style="margin-top:14px">${t('calHow')}</p><p><i>${t('calNote')}</i></p></div></div></div>`:''}
- <div class="acc"><h2 style="font-size:24px">${t('ppT')}</h2><p>${t('ppText')}</p>${ppCard(t('bagT'),t('bagPrice',BAG_PRICE),'','bowl',BAG_PHOTO,1)}<p style="margin:14px 0 0">${t('tellUs')}</p></div>
+ <div class="acc2">
  <div class="acc"><h2 style="font-size:24px">${t('hFood')}</h2><p>${t('hFoodIntro')}</p>${ibans(FOOD)}<p>${t('irisNote','+30 697 431 1422')}</p><p>📍 ${esc(tx(FOOD.shop))}</p></div>
  <div class="acc"><h2 style="font-size:24px">${t('hMeds')}</h2><p>${t('hMedsNote')}</p><p>${t('hMedsIntro')}</p>${ibans(MEDS)}<p>${t('irisNote','+30 690 752 8468')}</p><p>📍 ${esc(tx(MEDS.shop))}</p></div>
+ </div>
+ <div class="acc"><h2 style="font-size:24px">${t('ppT')}</h2><p>${t('ppText')}</p>${ppCard(t('bagT'),t('bagPrice',BAG_PRICE),'','bowl',BAG_PHOTO,1)}<p style="margin:14px 0 0">${t('tellUs')}</p></div>
  <div class="acc" id="gp"><h2 style="font-size:24px">${t('gpT')}</h2><p>${t('gpIntro')}</p>${godBox(null)}</div>
  
  <div class="strip3">${[1,2,3,4].map(i=>`<img src="images/feed-${i}.webp" alt="" loading="lazy">`).join('')}</div><p><i>${t('verify')}</i></p><p style="font-weight:800">${t('thanks')}</p></div></section>`}
