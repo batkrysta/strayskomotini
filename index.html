@@ -133,7 +133,7 @@ nav a:hover,nav a.on{background:var(--sun);color:var(--sunInk)}
 .goals b{display:block;font-family:Comfortaa,sans-serif;font-size:18px;margin-bottom:4px}
 /* help */
 .dtop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-bottom:26px}.idrow{display:flex;align-items:center;gap:16px;margin-bottom:16px}.idrow img{width:92px;height:92px;border-radius:50%;flex:none;box-shadow:0 6px 18px -6px rgba(70,45,20,.35)}.idrow h1{font-size:clamp(24px,3vw,32px);margin:0 0 4px}.idrow p{margin:0;font-size:16.5px}.dtop h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 6px}.dtop p{margin:0 0 6px}.dtop .trust{font-weight:700;color:var(--soft);font-size:15.5px}.dtop .pup{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%;border-radius:24px;max-height:330px}@media(max-width:760px){.dtop{grid-template-columns:1fr}.dtop .pup{aspect-ratio:16/9;max-height:210px;order:-1}.idrow img{width:70px;height:70px}}
-.acc.bold .note *{color:#2b1d14}
+.acc.bold .note *{color:#2b1d14}.iban.desc{border:3px solid #ffcf4a}.iban.desc small{font-weight:800;color:#c43a24!important}
 .intro{text-align:center;max-width:720px;margin:0 auto clamp(28px,4vw,48px)}.intro img{width:130px;height:130px;border-radius:50%;box-shadow:0 8px 24px -8px rgba(70,45,20,.35);margin-bottom:14px}.intro h1{font-size:clamp(26px,3.6vw,38px)}.intro p{margin:0 auto .5em;font-size:18px;text-wrap:balance}.intro .trust{font-size:15.5px;color:var(--soft);font-weight:700}
 #cal{scroll-margin-top:130px}
 .acc2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;margin-bottom:18px}.acc2>.acc{margin:0}@media(max-width:760px){.acc2{grid-template-columns:1fr}}
@@ -407,6 +407,8 @@ const T={
  gfm:['Η καμπάνια μας ανοίγει σύντομα','Our campaign opens soon'],gfmGo:['Στήριξε την καμπάνια','Support the campaign'],donateNow:['Κάνε δωρεά τώρα','Donate now'],
  wEnd:['Θέλουμε να κάνουμε πραγματικές αλλαγές, για ένα καλύτερο αύριο — για αυτά και για όσα θα έρθουν.','We want to make real changes for a better future — for them, and for the ones still to come.'],
  // help
+ descLbl:['Αντίγραψε την αιτιολογία (υποχρεωτικό)','Copy the description (required)'],
+ descVal:['ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ','FRIENDS OF STRAYS OF KOMOTINI'],
  introName:['Φίλοι Αδέσποτων Κομοτηνής','Friends of Strays Komotini'],
  introTxt:['Είμαστε μια μικρή ομάδα εθελοντών που φροντίζει τα αδέσποτα της Κομοτηνής, στη Βόρεια Ελλάδα. 🐾','We are a small team of volunteers caring for the strays of Komotini, in Northern Greece. 🐾'],
  introTrust:['Οι δωρεές σου πάνε κατευθείαν στα pet shop που ταΐζουν και θεραπεύουν τα ζωάκια μας.','Your donation goes straight to the pet shops that feed and treat our animals.'],
@@ -547,7 +549,7 @@ function mission(){
  </div></section>`;
 }
 
-const ibans=(o,ref)=>`<p class="note">${t('hRefFood')}</p>${o.accounts.map(([b,i])=>`<div class="iban"><span><small>${esc(tx(b))}</small>${esc(i)}</span><button class="copy" data-c="${esc(i)}">${t('copy')}</button></div>`).join('')}
+const ibans=(o,ref)=>`<p class="note">${t('hRefFood')}</p><div class="iban desc"><span><small>${t('descLbl')}</small>${t('descVal')}</span><button class="copy" data-c="${t('descVal')}">${t('copy')}</button></div>${o.accounts.map(([b,i])=>`<div class="iban"><span><small>${esc(tx(b))}</small>${esc(i)}</span><button class="copy" data-c="${esc(i)}">${t('copy')}</button></div>`).join('')}
  <p><b>${t('holder')}:</b> ${esc(o.holder)}</p>${ref?`<div class="iban"><span><small>${t('ref')}</small>${esc(ref)}</span><button class="copy" data-c="${esc(ref)}">${t('copy')}</button></div>`:''}`;
 
 const ppCard=(title,price,how,icon,photo,qty)=>`<div class="pp">${photo?`<img src="${photo}" alt="" loading="lazy">`:`<span class="ico"><svg><use href="#${icon}"/></svg></span>`}<div><h3>${title}</h3><p class="ppPrice">${price}</p>${qty?`<p class="bagNote">${t('bagNote')}</p><div class="qty" data-n="1"><span>${t('bags')}</span><button type="button" data-q="-1" aria-label="−">−</button><b class="qn">1</b><button type="button" data-q="1" aria-label="+">+</button><span class="qt">${t('bagTotal',BAG_PRICE)}</span></div><p class="qh">${t('bagHow',BAG_PRICE)}</p>`:`<p>${how}</p>`}<a class="btn coral" href="${PAYPAL}">${t('ppBtn')}</a></div></div>`;
