@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Φίλοι Αδέσποτων Κομοτηνής</title>
+<meta name="description" content="Φίλοι Αδέσποτων Κομοτηνής — υιοθέτησε, γίνε νονός/νονά ή στείλε τροφή στα σκυλάκια μας. Friends of Strays Komotini — adopt, sponsor or feed our dogs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;800&display=swap&subset=greek" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, honest — a small-town shelter talking to neighbours, tender where it hurts
+   IDEA: a sunny "adoption board" of round portrait bubbles, like name tags pinned on a fence
+   PICTURE: the bubble mosaic of every dog is the first screen; winter scene + bottleneck flow on Mission
+   COLOUR and TYPE: sunflower band, near-white ground, coral accent, sky support; night-navy for winter. Comfortaa + Nunito (both Greek)
+   LAYOUT: sticky top bar, catalog first, dog pages = gallery left / facts right, stacks below 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffbf4,#1b1611);--card:light-dark(#ffffff,#26201a);--ink:light-dark(#2b1d14,#f6ebdc);--soft:light-dark(#6d5a4b,#c9b8a4);
+--sun:#ffcf4a;--sunInk:#2b1d14;--coral:light-dark(#f2604a,#ff7a66);--sky:light-dark(#3d9ad6,#6fb9ea);--sage:#8fc39a;
+--line:light-dark(#efe3d2,#3a3027);--night:#1e2a47;--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.bubble b{font-family:Comfortaa,Nunito,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+p{margin:0 0 .9em;max-width:66ch}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,5vw,72px) 0}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:17px;margin:0;margin-inline-end:auto}
+.brand svg{width:40px;height:40px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:9px 13px;border-radius:99px;font-weight:700;font-size:15px}
+nav a:hover,nav a.on{background:var(--sun);color:var(--sunInk)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);padding:6px 12px;font-weight:800;font-size:14px;min-height:36px}
+.lang button.on{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{background:var(--sun);color:var(--sunInk);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(28px,4vw,56px)}
+.hero p{font-size:18px}.hero .dream{font-weight:800}
+.paws{position:absolute;inset:0;opacity:.13;pointer-events:none}
+.ctaRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 20px;font-weight:800;text-decoration:none;min-height:46px;background:var(--ink);color:var(--bg);font-size:16px}
+.btn.coral{background:var(--coral);color:#fff}.btn.sky{background:var(--sky);color:#fff}.btn.sage{background:var(--sage);color:#1f3323}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.heroPups{display:flex;justify-content:center;align-items:end;gap:0;position:relative}
+.heroPups .ph{width:clamp(110px,15vw,180px);margin-inline:-14px;border:5px solid var(--sun)}
+.heroPups .ph:nth-child(2){width:clamp(140px,19vw,230px);z-index:2}
+/* catalog */
+.catHead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14.5px;min-height:42px}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));grid-auto-flow:dense;gap:26px 18px}
+.bubble{position:relative;text-align:center}
+.bubble>a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.bubble:nth-child(even){transform:translateY(14px)}
+.bubble.big .ph{box-shadow:0 0 0 5px var(--sun),0 0 0 9px color-mix(in srgb,var(--sun) 35%,transparent)}
+.bubble .ph{width:100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.bubble>a:hover .ph,.bubble>a:focus-visible .ph{transform:scale(1.1) rotate(-2deg);box-shadow:0 16px 34px -10px rgba(60,30,10,.45)}
+.bubble>a:focus-visible{outline:3px solid var(--sky);outline-offset:6px;border-radius:20px}
+.bubble b{font-size:18px;margin:0}
+.bubble small{color:var(--soft);font-size:13.5px;line-height:1.3}
+.tags{position:absolute;top:4%;inset-inline-end:2%;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.tag{background:var(--coral);color:#fff;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:99px;z-index:2;white-space:nowrap}
+.tag.sky{background:var(--sky)}.tag.sun{background:var(--sun);color:var(--sunInk)}.tag.sage{background:var(--sage);color:#1f3323}
+.empty{padding:30px;border:2px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--soft)}
+/* photo / placeholder */
+.ph{aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;display:grid;place-items:center;background:var(--c,#f4c9a8)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:62%;height:62%}
+.ph.sq{border-radius:18px}
+/* strip */
+.strip{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.strip>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--sun);color:var(--sunInk)}
+.ico svg{width:28px;height:28px}
+/* dog page */
+.back{display:inline-flex;gap:6px;align-items:center;font-weight:800;text-decoration:none;margin-bottom:18px}
+.dog{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,4vw,54px);align-items:start}
+.gal .main{border-radius:28px;aspect-ratio:4/5;max-height:78vh;width:100%}
+.gal .main svg{width:44%;height:auto}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 4px}
+.thumbs button{flex:0 0 84px;border:3px solid transparent;border-radius:16px;padding:0;background:none;scroll-snap-align:start}
+.thumbs button.on{border-color:var(--coral)}
+.thumbs .ph{border-radius:12px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.badge{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:800;font-size:14px}
+.badge.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+.quirk{font-size:19px;font-weight:700;color:var(--coral);font-family:Comfortaa,sans-serif;margin-bottom:12px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 20px;margin:18px 0}
+.facts div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.facts div:last-child{border:0}.facts dt{color:var(--soft);font-weight:600}.facts dd{margin:0;font-weight:800;text-align:end}
+.yes{color:#2f8a4a}.no{color:var(--soft)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.acts.three .btn:first-child{grid-column:1/-1}
+.acts .btn{justify-content:center;text-align:center;line-height:1.2}
+.video{margin-top:clamp(30px,4vw,50px)}
+.vid{aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--night);color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
+.vid iframe{width:100%;height:100%;border:0}
+.goal{background:color-mix(in srgb,var(--coral) 12%,var(--card));border:2px solid var(--coral);border-radius:var(--r);padding:16px 18px;margin:16px 0}
+.draftnote{font-size:13px;color:var(--soft);font-style:italic}
+/* mission */
+.flow{display:grid;grid-template-columns:repeat(5,auto);align-items:center;justify-content:center;gap:10px;margin:30px 0 10px}
+.node{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;text-align:center;width:clamp(90px,14vw,150px)}
+.node .ph{width:100%}
+.arrow{font-size:34px;color:var(--soft);position:relative;text-align:center}
+.arrow{display:flex;flex-direction:column;align-items:center;gap:2px}.arrow i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-size:17px;display:grid;place-items:center;font-weight:800}
+.arrow small{display:block;font-size:13px;font-weight:800;color:var(--coral);max-width:110px;line-height:1.2}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card .num{font-family:Comfortaa,sans-serif;font-weight:700;font-size:15px;background:var(--sun);color:var(--sunInk);border-radius:99px;padding:4px 12px;display:inline-block;margin-bottom:12px}
+.winter{background:var(--night);color:#eef3ff;position:relative;overflow:hidden}
+.winter .wrap{position:relative}
+.cold{font-family:Comfortaa,sans-serif;font-weight:700;font-size:clamp(56px,9vw,110px);line-height:1;color:#9fd3ff;margin:4px 0 10px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,54px);align-items:center}
+.snow{position:absolute;inset:0;pointer-events:none}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.pics img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.pics img:first-child{grid-column:span 2;grid-row:span 2}
+.temps{display:flex;gap:28px;flex-wrap:wrap}.temps span{font-weight:800;color:#c9d8f5}.cold.hot{color:#ffb36b}
+@media(max-width:600px){.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.pics img:first-child{grid-row:span 1;aspect-ratio:4/3}}
+.pics .ph{aspect-ratio:4/3;border-radius:18px;background:#2c3b60;color:#a9b9da;font-size:13.5px;font-weight:700;padding:12px;text-align:center}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.goals div{background:rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.goals b{display:block;font-family:Comfortaa,sans-serif;font-size:18px;margin-bottom:4px}
+/* help */
+#cal{scroll-margin-top:130px}
+.calCard{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:30px;align-items:center}
+@media(max-width:640px){.calCard{grid-template-columns:1fr}.calMock{max-width:230px;margin:0 auto}}
+.calMock{position:relative;padding-top:40px}
+.calNail{position:absolute;left:50%;top:0;width:12px;height:12px;border-radius:50%;background:#8a7f73;transform:translateX(-50%);z-index:3}
+.calStr{position:absolute;left:50%;top:6px;width:2px;height:62px;background:#4a4540;transform-origin:top center;z-index:2}
+.calRings{position:absolute;top:32px;left:7%;right:7%;height:15px;background:repeating-linear-gradient(90deg,#3d3a37 0 4px,transparent 4px 11px);z-index:3}
+.calPage{position:relative;aspect-ratio:210/297;background:#fffbf4;box-shadow:0 18px 36px rgba(70,45,20,.25),0 3px 8px rgba(70,45,20,.15);overflow:hidden;border-radius:3px}
+.calPage .cov{width:100%;height:74%;object-fit:cover;object-position:50% 22%;display:block}
+.calPage .fade{position:absolute;left:0;right:0;top:52%;height:24%;background:linear-gradient(rgba(255,251,244,0),#fffbf4)}
+.calPage .lg{position:absolute;left:7%;top:6%;width:22%;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.calPage .tt{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:#2b1d14}
+.calPage .tt small{display:block;font-size:10px;font-weight:800;letter-spacing:.16em;color:#c43a24;text-transform:uppercase}
+.calPage .tt b{font-family:Comfortaa,sans-serif;font-size:21px}
+.calPrice{font-size:20px;font-weight:800;margin:6px 0 14px}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px);margin-bottom:18px}
+.iban{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--bg);margin:8px 0;border:1px solid var(--line)}
+.iban span{font-weight:800;overflow-wrap:anywhere}
+.iban small{display:block;color:var(--soft);font-weight:600}
+.copy{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:6px 14px;font-weight:800;min-height:38px;white-space:nowrap}
+.copy.ok{background:var(--sage);border-color:var(--sage);color:#1f3323}
+.note{background:color-mix(in srgb,var(--sun) 30%,var(--card));border-radius:14px;padding:12px 16px;font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;font-size:17px}
+details p{margin-top:10px}
+iframe.form{width:100%;min-height:900px;border:0;border-radius:18px;background:#fff}
+/* paypal cards */
+.ppGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+.pp{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:2px solid var(--sun);border-radius:20px;padding:16px;margin:10px 0}
+.pp .ico{flex:none}
+.ppGrid .pp{flex-direction:column}.ppGrid .pp img{width:100%;height:auto;aspect-ratio:16/10}
+.pp img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}
+.pp h3{margin-bottom:2px}.pp p{margin:0 0 10px}.pp .ppPrice{font-weight:800;color:var(--coral)}
+@media(max-width:600px){.ppGrid{grid-template-columns:minmax(0,1fr)}}
+/* donate hero + strip */
+.drone{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:28px;margin:6px 0 30px}
+@media(max-width:600px){.drone{aspect-ratio:4/3}}
+.dhero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:22px}
+.dhero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;max-height:440px}
+.strip3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 22px}
+.strip3 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+@media(max-width:600px){.strip3{grid-template-columns:repeat(2,minmax(0,1fr))}.dhero{grid-template-columns:minmax(0,1fr)}.dhero img{max-height:340px}.pp{flex-direction:column}.pp img{width:100%;height:auto;aspect-ratio:1}}
+/* bag quantity */
+.qty{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px;font-weight:700}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:22px;font-weight:800;line-height:1}
+.qty .qn{font-size:22px;min-width:1.4em;text-align:center}
+.qty .qt{font-weight:800;color:var(--coral);flex-basis:100%}
+.bagNote{font-size:14.5px;color:var(--soft)}
+/* godparent */
+.gbox{display:flex;flex-direction:column;gap:12px}
+.gl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.gl select{font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);min-height:46px;min-width:200px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}.seg button{border:0;background:none;color:var(--ink);padding:10px 16px;font-weight:800;min-height:44px}.seg button.on{background:var(--ink);color:var(--bg)}
+.seg.wide{display:flex;flex-wrap:wrap}.seg.wide button{flex:1 1 160px}
+.gbwrap{align-self:center}
+.gbadge{width:250px;margin:6px auto 0;background:radial-gradient(circle at 50% 35%,#fff7dc,#ffe59a);border:6px solid var(--sun);border-radius:50% 50% 28px 28px;padding:22px 18px 16px;text-align:center;box-shadow:0 14px 30px -12px rgba(80,50,10,.45);color:#2b1d14}
+.gb-ph .ph{width:150px;margin:0 auto;border:5px solid #fff;box-shadow:0 0 0 3px var(--coral)}
+.gb-rib{margin:-14px -30px 10px;position:relative;background:var(--coral);color:#fff;font-family:Comfortaa,sans-serif;font-weight:700;font-size:17px;padding:10px 12px;border-radius:10px;line-height:1.2}
+.gb-foot{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:800}.gb-foot svg{width:16px;height:16px;color:var(--coral)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(20,12,6,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.open{display:flex}
+.modal{background:var(--bg);color:var(--ink);border-radius:28px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:clamp(22px,4vw,34px);position:relative}
+.x{position:absolute;top:12px;inset-inline-end:12px;border:0;background:var(--card);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:22px}
+.steps{padding-inline-start:20px}.steps li{margin-bottom:8px}
+.tiers{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.tiers span{background:var(--sun);color:var(--sunInk);border-radius:99px;padding:6px 14px;font-weight:800}
+footer{background:var(--ink);color:var(--bg);padding:40px 0;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{font-weight:800}
+.soc{display:flex;gap:10px}.soc a{width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}.soc svg{width:22px;height:22px}
+.phones{font-weight:800;white-space:nowrap}
+@media(max-width:860px){.hero .wrap,.dog,.wgrid{grid-template-columns:minmax(0,1fr)}.three,.goals,.strip{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+ .flow{grid-template-columns:minmax(0,1fr);justify-items:center}.arrow{flex-direction:row;font-size:26px}.arrow span{transform:rotate(90deg)}
+ .acts{grid-template-columns:minmax(0,1fr)}.pics{grid-template-columns:repeat(2,minmax(0,1fr))}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}nav a{padding:8px 12px;font-size:14px;flex:none}.brand span{font-size:15px}}
+/* playful extras: paw cursor (desktop only), pop-in, favourites, share, sticky mobile CTA */
+@media(pointer:fine){a,button,.bubble{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cg fill='%23f2604a' stroke='%23fff' stroke-width='1.2'%3E%3Cellipse cx='12' cy='16' rx='5' ry='4.2'/%3E%3Ccircle cx='6' cy='10.5' r='2.2'/%3E%3Ccircle cx='10' cy='6.8' r='2.2'/%3E%3Ccircle cx='14' cy='6.8' r='2.2'/%3E%3Ccircle cx='18' cy='10.5' r='2.2'/%3E%3C/g%3E%3C/svg%3E") 16 16,pointer}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.mosaic .ph{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(min(var(--i,0),14)*35ms)}
+.fav{position:absolute;top:4%;inset-inline-start:2%;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--soft);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.fav svg{width:20px;height:20px}.fav.on{color:var(--coral)}
+.fav.on svg{animation:pop .4s}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.tools .btn{min-height:42px;padding:9px 16px;font-size:15px}
+.nights{font-family:Comfortaa,sans-serif;font-weight:700;font-size:18px;background:var(--night);color:#eef3ff;border-radius:18px;padding:14px 18px;margin:0 0 16px}
+.nights b{color:#9fd3ff;font-size:24px}
+.sticky{display:none}
+@media(max-width:760px){.sticky{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}.sticky .btn{justify-content:center;padding:10px;font-size:15px}body.hasSticky footer{padding-bottom:100px}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="pup" viewBox="0 0 100 100"><path d="M18 30c-8 4-12 22-6 34 4 7 12 4 14-4l4-22c1-7-6-11-12-8zM82 30c8 4 12 22 6 34-4 7-12 4-14-4l-4-22c-1-7 6-11 12-8z" fill="currentColor" opacity=".9"/><ellipse cx="50" cy="52" rx="28" ry="30" fill="currentColor" opacity=".55"/><ellipse cx="50" cy="70" rx="14" ry="10" fill="#fff" opacity=".55"/><circle cx="39" cy="48" r="4.2" fill="#2b1d14"/><circle cx="61" cy="48" r="4.2" fill="#2b1d14"/><circle cx="40.3" cy="46.6" r="1.3" fill="#fff"/><circle cx="62.3" cy="46.6" r="1.3" fill="#fff"/><path d="M44 63c0-3 12-3 12 0 0 3-4 6-6 6s-6-3-6-6z" fill="#2b1d14"/><path d="M50 69v4m-6 0c3 3 9 3 12 0" stroke="#2b1d14" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5" ry="4.2" fill="currentColor"/><circle cx="6" cy="10.5" r="2.2" fill="currentColor"/><circle cx="10" cy="6.8" r="2.2" fill="currentColor"/><circle cx="14" cy="6.8" r="2.2" fill="currentColor"/><circle cx="18" cy="10.5" r="2.2" fill="currentColor"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="currentColor"/></symbol>
+ <symbol id="bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 6 0 0 1-18 0z" fill="currentColor"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><circle cx="13" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="10" r="1.4" fill="currentColor"/></symbol>
+ <symbol id="pill" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.5 7.5l5 8" stroke="currentColor" stroke-width="2.2"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4.5-2 1.3a12 12 0 0 0 6.1 6.1l1.3-2 4.5 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z" fill="currentColor"/></symbol>
+ <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+ <symbol id="tt" viewBox="0 0 24 24"><path d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z" fill="currentColor"/></symbol>
+ <symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="#dogs"><!-- LOGO: replace this svg with <img src="images/logo.png" alt="" width="40" height="40"> once uploaded -->
+  <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffcf4a"/><use href="#paw" x="7" y="7" width="26" height="26" style="color:#2b1d14"/></svg>
+  <span data-t="name"></span></a>
+ <nav id="nav"></nav>
+ <div class="lang" role="group" aria-label="Language"><button data-l="el">ΕΛ</button><button data-l="en">EN</button></div>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+ <div><b style="font-family:Comfortaa,sans-serif;font-size:19px" data-t="love"></b><br><span data-t="phonesLbl"></span> <span class="phones">+30 697 777 4571 · +30 693 488 8165</span></div>
+ <div class="soc">
+  <a href="https://www.instagram.com/filoi_adespoton_komotini" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+  <a href="https://www.tiktok.com/@filloiadespotonkomotinis" aria-label="TikTok"><svg><use href="#tt"/></svg></a>
+  <a href="https://www.facebook.com/profile.php?id=100080030311195" aria-label="Facebook"><svg><use href="#fb"/></svg></a>
+ </div>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal"><button class="x" id="x" aria-label="Close">×</button><div id="mbody"></div></div></div>
+
+<script>
+{
+/* ================= SETTINGS — edit here ================= */
+const PHONES=['+306977774571','+306934888165'];
+const CAL_FORM='https://tally.so/r/e5EqJE';
+const INTEREST_FORM='https://forms.gle/Hcfqc67tQA3UZGei6';
+const CONTACT_FORM='https://docs.google.com/forms/d/e/1FAIpQLScYYeOaWQsDpaXGBr5nSY96-kO-JTtDtI65MjiMsLWTG1NG4g/viewform?embedded=true';
+const GOFUNDME='';
+const PAYPAL='https://www.paypal.com/donate/?hosted_button_id=BC23WCXNKN78W'; // one-time + monthly donations
+const BAG_PRICE=20; // € for one bag of food
+const BAG_PHOTO='images/bag.webp';
+const MONTHLY_PHOTO='images/monthly.webp'; // paste the GoFundMe link here when it is live
+const FOOD={holder:'ΜΟΥΧΤΑΡΗ ΑΝΤΙΓΟΝΗ / MOUCHTARI ANTIGONI',accounts:[['Piraeus Bank','GR6601723570005357083347167'],['Eurobank','GR8502601400000160200421645'],[['IRIS (μόνο για Ελλάδα)','IRIS (Greece only)'],'+306974311422']],shop:['Pet Shop Μουχτάρη Αντιγόνη · Φιλίππου 13, 69100 Κομοτηνή · +30 697 431 1422','Pet Shop Mouchtari Antigoni · Filippou 13, 69100 Komotini, Greece · +30 697 431 1422']};
+const MEDS={holder:'AMET TZOSKOYN / AMET TZOSKOUN',accounts:[['Piraeus Bank','GR6501711920006192147208489'],[['Εθνική Τράπεζα','National Bank of Greece'],'GR2301100770000007787462220'],[['IRIS (μόνο για Ελλάδα)','IRIS (Greece only)'],'+306907528468']],shop:['Pet Shop Farmalin · Εγνατίας 149, 69100 Κομοτηνή · +30 690 752 8468','Pet Shop Farmalin · Egnatias 149, 69100 Komotini, Greece · +30 690 752 8468']};
+
+/* ================= THE DOGS — one line per dog =================
+ order: smaller number = higher on the page. top:true = big bubble, always first.
+ photos: how many photos are in photos/<slug>/ (1.webp, 2.webp…). 0 = cute placeholder.
+ video: YouTube video id (e.g. "dQw4w9WgXcQ") or '' for none.
+ coat: colour of the placeholder bubble. Unknown fields: leave '' and they are hidden. */
+const DOGS=[
+ {slug:'chico',ready:1,pos:'60% 30%',top:true,order:4,name:['Τσίκο','Chico'],sex:'m',size:'m',age:['1,5 ετών','1.5 years'],group:'young',weight:['θα γίνει ~23 κιλά','will be ~23 kg'],coat:'#c98a5a',colour:['',''],ster:1,vacc:1,chip:1,dew:1,good:['dogs','people'],waiting:0,status:'adopt',
+  quirk:['Ο καουμπόης 🤠','The cowboy 🤠'],
+  story:['Ladies and gentlemen... Αυτός είναι ο Τσίκο. Πάντα ευδιάθετος, χαμογελαστός, κοινωνικός, παιχνιδιάρης - gentleman με τα όλα του!\n\nΗ ιστορία του δεν ταιριάζει με το χαμόγελο του: Ο Τσίκο είχε βρεθεί σκελετωμένος και αβοήθητος, δεν είχε καν την δύναμη να περπατήσει. Τον βρήκαμε μωρό, τον φροντίσαμε και είναι πλέον κανονικός κύριος και πανέτοιμος να γίνει ο πιο πιστός και αγαπημένος σου φίλος.',
+   'Ladies and gentlemen... This is Chico. Always cheerful, smiling, sociable, playful — a gentleman through and through!\n\nHis story doesn\'t match his smile: Chico was found emaciated and helpless, without even the strength to walk. We found him as a baby, cared for him, and now he\'s a proper gentleman, more than ready to become your most loyal and beloved friend.'],photos:1,video:''},
+ {slug:'pepsi',ready:1,pos:'50% 30%',top:true,order:2,name:['Πέπσι','Pepsi'],sex:'f',size:'m',age:['4 χρονών','4 years'],group:'adult',weight:['14 κιλά','14 kg'],coat:'#8a5a3c',colour:['',''],ster:1,vacc:'',chip:'',good:[],waiting:4,status:'adopt',
+  quirk:['Σκέτη ζάχαρη','Pure sugar'],
+  story:['Αυτή είναι η Πέπσι! Και είναι μια γλυκύτατη κουκλίτσα, σκέτη ζάχαρη :)\n\nΣτειρωμένη και υγιέστατη, έτοιμη για σπίτι! Πριν από 4 χρόνια όλα τα αδερφάκια της βρήκαν σπίτι και η Πέπσι από τότε περιμένει τον άνθρωπό της στο καταφύγιο. Είναι καταπληκτικό σκυλάκι και αξίζει να έχει μια οικογένεια.',
+   'This is Pepsi! She is the sweetest little doll, pure sugar :)\n\nSpayed and perfectly healthy, ready for a home! Four years ago all her siblings found homes, and since then Pepsi has been waiting for her person at the shelter. She is an amazing dog and deserves a family.'],photos:1,video:''},
+ {slug:'bruno',ready:1,pos:'50% 35%',top:true,order:5,name:['Μπρούνο','Bruno'],sex:'',size:'',age:['',''],group:'',weight:['',''],coat:'#b07a4f',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['Ο καπετάνιος','The captain'],story:null,photos:2,video:''},
+ {slug:'manthos',grown:1,ready:1,pos:'50% 40%',top:true,order:6,name:['Μάνθος','Manthos'],sex:'m',size:'l',age:['νεαρός','young'],group:'young',weight:['',''],coat:'#e0b48a',colour:['',''],vacc:1,chip:1,good:[],waiting:0,status:'adopt',quirk:['',''],
+  story:['Αδερφάκι του Μάρκου. Εμβολιασμένος και τσιπαρισμένος.','Brother of Markos. Vaccinated and microchipped.'],photos:1,video:''},
+ {slug:'markos',grown:1,ready:1,pos:'45% 40%',top:true,order:7,name:['Μάρκος','Markos'],sex:'m',size:'l',age:['νεαρός','young'],group:'young',weight:['',''],coat:'#d4a373',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['',''],
+  story:['Αδερφάκι του Μάνθου.','Brother of Manthos.'],photos:1,video:''},
+ {slug:'monica',ready:1,pos:'45% 25%',top:true,order:1,name:['Μόνικα','Monica'],sex:'f',size:'m',age:['κουτάβι','puppy'],group:'puppy',weight:['',''],coat:'#f0c9a0',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['',''],story:null,photos:9,video:''},
+ {slug:'eva',pos:'50% 38%',top:true,order:8,name:['Εύα','Eva'],sex:'f',size:'m',age:['',''],group:'',weight:['',''],coat:'#c79b7b',colour:['',''],good:[],waiting:0,status:'treat',quirk:['',''],treat:{goal:0,txt:['Η Εύα βρίσκεται σε θεραπεία.','Eva is currently in treatment.']},story:null,photos:1,video:''},
+ {slug:'benji',ready:1,pos:'75% 45%',top:true,order:3,name:['Μπέντζι','Benji'],sex:'m',size:'l',age:['3 χρονών','3 years'],group:'adult',weight:['24 κιλά','24 kg'],coat:'#a8754d',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['Αγαθός γίγαντας — ο αρχηγός, ο άρχοντας του κτήματος!','A gentle giant — the leader, lord of the estate!'],
+  story:['Πάρα πολύ ήσυχος. Βρέθηκε μαζί με τα αδερφάκια του δίπλα σε έναν γκρεμό· τα αδερφάκια του υιοθετήθηκαν, ο Μπέντζι ακόμα περιμένει.','Very, very calm. He was found with his siblings next to a cliff edge; his siblings were adopted, Benji is still waiting.'],photos:1,video:''},
+ {slug:'iasonas',street:1,pos:'60% 45%',order:9,name:['Ιάσονας','Iasonas'],sex:'m',size:'',age:['',''],group:'',weight:['',''],coat:'#e3cfa8',colour:['',''],good:[],waiting:0,status:'treat',quirk:['Ζει στον δρόμο — και χρειάζεται θεραπεία','Lives on the street — and needs treatment'],story:null,photos:1,video:''},
+ {slug:'baby',pos:'50% 50%',order:11,name:['Μπέιμπι','Baby'],sex:'f',size:'m',age:['2 χρονών','2 years'],group:'young',weight:['13-14 κιλά','13-14 kg'],coat:'#e6b98f',colour:['',''],ster:1,vacc:1,good:[],waiting:0,status:'adopt',quirk:['Λίγο ντροπαλή','A little shy'],
+  story:['Λίγο ντροπαλή και φοβική. Είχε υιοθετηθεί, αλλά την επέστρεψαν — χρειάζεται έναν άνθρωπο που θα της δώσει χρόνο.','A little shy and fearful. She was adopted once but returned — she needs a person who will give her time.'],photos:1,video:''},
+ {slug:'frixos',pos:'35% 50%',order:12,name:['Φρίξος','Frixos'],sex:'m',size:'',age:['2,5-3 χρονών','2.5-3 years'],group:'young',weight:['',''],coat:'#c4915f',colour:['',''],ster:1,vacc:1,good:[],waiting:0,status:'adopt',quirk:['Φαγανός','A real foodie'],
+  story:['Γεννήθηκε στο χωριό από μια αδέσποτη μανούλα, μαζί με άλλα 3 αγοράκια αδέρφια.','Born in a village to a stray mum, together with 3 brothers.'],photos:1,video:''},
+ {slug:'jack',order:13,name:['Τζακ','Jack'],sex:'m',size:'l',age:['7-8 χρονών','7-8 years'],group:'senior',weight:['',''],coat:'#9c7a5c',colour:['',''],vacc:1,chip:1,good:[],waiting:0,status:'adopt',quirk:['Πολύ φιλικός','Very friendly'],
+  story:['Αδερφός του Σκούμπι και της Νεφέλης. Νίκησε τη μόρβα όταν ήταν κουτάβι — ένας μικρός μαχητής με μεγάλη καρδιά.','Brother of Scooby and Nefeli. He beat distemper as a puppy — a little fighter with a big heart.'],photos:0,video:''},
+ {slug:'rocco',order:14,name:['Ρόκο','Rocco'],sex:'m',size:'l',age:['4-5 χρονών','4-5 years'],group:'adult',weight:['',''],coat:'#3a3330',colour:['ασπρόμαυρος','black & white'],good:['expert'],waiting:0,status:'adopt',quirk:['Εμπιστεύεται μόνο τον Μάκη','Only trusts Makis'],
+  story:['Ντροπαλός και φοβισμένος — συχνά το σκάει. Χρειάζεται έναν έμπειρο, υπομονετικό άνθρωπο.','Timid and fearful — he often runs off. He needs an experienced, patient person.'],photos:0,video:''},
+ {slug:'canela',ready:1,pos:'50% 30%',order:20,name:['Κανέλα','Canela'],sex:'f',size:'l',age:['6 χρονών','6 years'],group:'adult',weight:['~18 κιλά','~18 kg'],coat:'#b5703f',colour:['',''],ster:1,good:['dogs','people'],waiting:4,status:'adopt',quirk:['Κυνηγάει σαύρες στο γρασίδι!','Hunts for lizards in the grass!'],
+  story:['Βρήκε μια φορά μια σαύρα και από τότε ψάχνει παντού στο γρασίδι για σαύρες! Τα πάει καλά με αρσενικά και θηλυκά σκυλιά και με ανθρώπους. Είναι στο καταφύγιο 4-5 χρόνια.','She found a lizard once and has been obsessed with hunting through the grass for lizards ever since! Friendly with male and female dogs and with people. She has been at the shelter for 4-5 years.'],photos:1,video:''},
+ {slug:'ringo',pos:'60% 40%',order:21,name:['Ρίνγκο','Ringo'],sex:'m',size:'l',age:['5-6 χρονών','5-6 years'],group:'adult',weight:['',''],coat:'#d98a3d',colour:['πυρόξανθος','ginger'],vacc:1,chip:1,dew:1,good:['dogs','people'],waiting:3,status:'adopt',quirk:['Θέλει αγκαλιές συνέχεια','Wants cuddles all the time'],
+  story:['Τον εγκατέλειψαν δεμένο με ένα σχοινί στην πόρτα του καταφυγίου πριν από 3-4 χρόνια. Παρ\' όλα αυτά είναι φιλικός, ειδικά με θηλυκά σκυλιά και ανθρώπους.','He was abandoned, tied with a rope to the shelter gate, 3-4 years ago. Despite that he is friendly, especially with female dogs and people.'],photos:1,video:''},
+ {slug:'ricco',pos:'60% 30%',order:22,name:['Ρίκο','Ricco'],sex:'m',size:'l',age:['6 χρονών','6 years'],group:'adult',weight:['',''],coat:'#8e6a4c',colour:['',''],chip:1,dew:1,good:['onlyFemales'],waiting:4,status:'adopt',quirk:['',''],
+  story:['Ήρθε στο καταφύγιο πριν από περίπου 4 χρόνια. Δεν τα πάει καλά με αρσενικά σκυλιά, αλλά είναι εντάξει με θηλυκά.','He arrived at the shelter about 4 years ago. He doesn\'t get on with male dogs, but is fine with females.'],photos:1,video:''},
+ {slug:'holly',pos:'55% 30%',order:23,name:['Χόλι','Holly'],sex:'f',size:'l',age:['3 χρονών','3 years'],group:'adult',weight:['',''],coat:'#2f2a28',colour:['μαύρη','black'],ster:1,good:['dogs'],waiting:0,status:'adopt',quirk:['Αχώριστη με τη Μόλι','Inseparable from Molly'],
+  story:['Μεγάλη μαύρη αδερφή της Μόλι. Ιδανικά να υιοθετηθούν μαζί.','Molly\'s big black sister. Ideally adopted together.'],photos:1,video:''},
+ {slug:'molly',pos:'45% 45%',order:24,name:['Μόλι','Molly'],sex:'f',size:'l',age:['3 χρονών','3 years'],group:'adult',weight:['',''],coat:'#35302d',colour:['μαύρη','black'],ster:1,good:['dogs'],waiting:0,status:'adopt',quirk:['Αχώριστη με τη Χόλι','Inseparable from Holly'],
+  story:['Μεγάλη μαύρη αδερφή της Χόλι. Ιδανικά να υιοθετηθούν μαζί.','Holly\'s big black sister. Ideally adopted together.'],photos:1,video:''},
+ {slug:'nefeli',ready:1,pos:'50% 42%',order:25,name:['Νεφέλη','Nefeli'],sex:'f',size:'l',age:['7-8 χρονών','7-8 years'],group:'senior',weight:['',''],coat:'#a98466',colour:['',''],ster:1,vacc:1,chip:1,good:[],waiting:0,status:'adopt',quirk:['Σούπερ γλυκιά και ήρεμη','Super gentle'],
+  story:['Αδερφή του Τζακ και του Σκούμπι. Νίκησε τη μόρβα όταν ήταν κουτάβι.','Sister of Jack and Scooby. She beat distemper as a puppy.'],photos:1,video:''},
+ {slug:'scooby',order:26,name:['Σκούμπι','Scooby'],sex:'m',size:'l',age:['7-8 χρονών','7-8 years'],group:'senior',weight:['',''],coat:'#94704f',colour:['',''],vacc:1,chip:1,good:[],waiting:0,status:'adopt',quirk:['Πολύ φιλικός','Very friendly'],
+  story:['Αδερφός του Τζακ και της Νεφέλης. Νίκησε τη μόρβα όταν ήταν κουτάβι.','Brother of Jack and Nefeli. He beat distemper as a puppy.'],photos:0,video:''},
+ {slug:'alfie',order:30,name:['Άλφι','Alfie'],sex:'m',size:'',age:['ενήλικος','adult'],group:'adult',weight:['',''],coat:'#2b2624',colour:['μαύρος','black'],good:[],waiting:0,status:'adopt',quirk:['',''],story:null,photos:0,video:''},
+ {slug:'ben',order:31,name:['Μπεν','Ben'],sex:'m',size:'',age:['ενήλικος','adult'],group:'adult',weight:['',''],coat:'#332d2a',colour:['μαύρος','black'],good:[],waiting:0,status:'adopt',quirk:['',''],story:null,photos:0,video:''},
+ {slug:'jane',order:32,name:['Τζέιν','Jane'],sex:'f',size:'',age:['ενήλικη','adult'],group:'adult',weight:['',''],coat:'#2e2927',colour:['μαύρη','black'],good:[],waiting:0,status:'adopt',quirk:['',''],story:null,photos:0,video:''},
+ {slug:'hera',pos:'45% 30%',order:33,name:['Ήρα','Hera'],sex:'f',size:'',age:['ενήλικη','adult'],group:'adult',weight:['',''],coat:'#c9a06a',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['',''],story:null,photos:1,video:''},
+ {slug:'trelos',order:34,name:['Τρελός','Trelos'],sex:'m',size:'',age:['ενήλικος','adult'],group:'adult',weight:['',''],coat:'#28231f',colour:['μαύρος','black'],good:[],waiting:0,status:'adopt',quirk:['',''],story:null,photos:0,video:''},
+ {slug:'sophie',order:99,name:['Σόφι','Sophie'],sex:'f',size:'m',age:['',''],group:'young',weight:['',''],coat:'#e7b07c',colour:['',''],good:[],waiting:0,status:'adopted',quirk:['Το μικρό γοργονάκι','The little mermaid'],story:['Η Σόφι βρήκε την οικογένειά της! 🥳','Sophie found her family! 🥳'],photos:0,video:''}
+];
+
+/* ================= TEXT ================= */
+const T={
+ name:['Φίλοι Αδέσποτων Κομοτηνής','Friends of Strays Komotini'],
+ nDogs:['Τα σκυλάκια μας','Our dogs'],nMission:['Το καταφύγιο','The Shelter'],nHelp:['Δωρεά','Donate'],nFaq:['Συχνές ερωτήσεις','FAQ'],nContact:['Επικοινωνία','Contact'],
+ tagline:['Προστατεύουμε, ενισχύουμε, μοιραζόμαστε.','We protect, support, share.'],
+ intro:['Βρες τον παντοτινό σου καλύτερο φίλο ή βοήθησε το έργο μας με φιλοξενίες και υιοθεσίες.','Find your forever best friend or help our mission through fostering and adoptions.'],
+ dream:['Ονειρευόμαστε μία Κομοτηνή όπου τα ταλαιπωρημένα μας αδέσποτα μετατρέπονται σε καλομαθημένα καναπεδόσκυλα!','We dream of a Komotini where our mistreated and tired strays turn into spoiled couch dogs!'],
+ meet:['Γνώρισε τα σκυλάκια','Meet the dogs'],helpUs:['Βοηθήστε μας να τα βοηθήσουμε','Help us help them'],
+ stars:['Τα αστέρια μας','Our stars'],tapDog:['Πάτησε σε ένα σκυλάκι για να το γνωρίσεις.','Tap a dog to meet them.'],moreSoon:['Η λίστα ενημερώνεται ακόμα — περισσότερα σκυλάκια ανεβαίνουν σύντομα.','The list is still being updated — more dogs will be uploaded soon.'],
+ all:['Όλα','All'],puppy:['Κουτάβια','Puppies'],young:['Νεαρά','Young'],adult:['Ενήλικα','Adults'],senior:['Μεγαλύτερα','Seniors'],
+ small:['Μικρά','Small'],medium:['Μεσαία','Medium'],large:['Μεγάλα','Large'],longest:['Περιμένουν χρόνια','Waiting for years'],
+ noMatch:['Κανένα σκυλάκι με αυτά τα φίλτρα — δοκίμασε άλλο!','No dogs match these filters — try another!'],
+ happy:['Βρήκαν σπίτι','Found a home'],adopted:['Υιοθετήθηκε!','Adopted!'],inTreat:['Σε θεραπεία','In treatment'],
+ waitY:['Περιμένει {n} χρόνια','Waiting {n} years'],starTag:['Αστέρι','Star'],ready:['Έτοιμο για σπίτι','Ready to go home'],onStreet:['Ζει στον δρόμο','Lives on the street'],grown:['Η φωτογραφία είναι από όταν ήταν κουτάβι — έχει μεγαλώσει! Νέες φωτογραφίες έρχονται σύντομα.','This photo is from when he was a puppy — he has grown up! New photos coming soon.'],
+ m:['Αγόρι','Boy'],f:['Κορίτσι','Girl'],s:['Μικρό','Small'],md:['Μεσαίο','Medium'],l:['Μεγάλο','Large'],
+ back:['← Όλα τα σκυλάκια','← All dogs'],
+ fAge:['Ηλικία','Age'],fSex:['Φύλο','Sex'],fSize:['Μέγεθος','Size'],fWeight:['Βάρος','Weight'],fColour:['Χρώμα','Colour'],fSter:['Στειρωμένο','Sterilised'],fVacc:['Εμβολιασμένο','Vaccinated'],fChip:['Τσιπαρισμένο','Microchipped'],fDew:['Αποπαρασιτωμένο','Dewormed'],fGood:['Τα πάει καλά με','Good with'],fWhere:['Πού βρίσκεται','Where'],
+ where:['Κομοτηνή · μπορεί να ταξιδέψει μέχρι και Αθήνα','Komotini · can travel as far as Athens'],
+ yes:['Ναι','Yes'],
+ g_dogs:['άλλα σκυλιά','other dogs'],g_people:['ανθρώπους','people'],g_kids:['παιδιά','kids'],g_cats:['γάτες','cats'],g_expert:['θέλει έμπειρο κηδεμόνα','needs an experienced guardian'],g_onlyFemales:['θηλυκά σκυλιά (όχι αρσενικά)','female dogs (not males)'],
+ about:['Ο χαρακτήρας του','Their character'],soon:['Η ιστορία του έρχεται σύντομα. Πάρε μας τηλέφωνο να σου πούμε τα πάντα!','Their story is coming soon. Call us and we\'ll tell you everything!'],aboutF:['Ο χαρακτήρας της','Her character'],soonF:['Η ιστορία της έρχεται σύντομα. Πάρε μας τηλέφωνο να σου πούμε τα πάντα!','Her story is coming soon. Call us and we\'ll tell you everything!'],
+ photoSoon:['Οι φωτογραφίες έρχονται σύντομα','Photos coming soon'],videoT:['Δες τον/την σε βίντεο','See them on video'],videoSoon:['Το βίντεο έρχεται σύντομα','Video coming soon'],
+ aInterest:['Με ενδιαφέρει!','I\'m interested!'],aFood:['Στείλε ένα σακί τροφή','Send a bag of food'],aTreat:['Βοήθησε στη θεραπεία','Help with treatment'],aGod:['Γίνε νονός / νονά','Become a godparent'],
+ treatGoal:['Στόχος: €{n}','Goal: €{n}'],
+ love:['Η αγάπη είναι η μόνη λύση | Love is the only solution','Love is the only solution | Η αγάπη είναι η μόνη λύση'],phonesLbl:['Τηλέφωνα επικοινωνίας:','Phone numbers:'],
+ copy:['Αντιγραφή','Copy'],copied:['Αντιγράφηκε!','Copied!'],
+ ref:['Αιτιολογία κατάθεσης','Payment description'],holder:['Δικαιούχος','Account holder'],dropoff:['Ή φέρε τροφή απευθείας εδώ:','Or drop food off directly here:'],
+ verify:['Παρακαλούμε επιβεβαιώστε τα στοιχεία μαζί μας πριν στείλετε χρήματα.','Please confirm the details with us before sending money.'],
+ thanks:['Σας ευχαριστούμε πολύ για την συνεισφορά σας!','Thank you so much for your contribution!'],
+ // interest modal
+ iTitle:['Γνώρισε {n} από κοντά','Meet {n} in person'],
+ iText:['Πάρε μας τηλέφωνο για να μάθεις περισσότερα, να κανονίσεις επίσκεψη ή μια βιντεοκλήση — ή συμπλήρωσε τη φόρμα εκδήλωσης ενδιαφέροντος και θα σε καλέσουμε εμείς.','Call us to learn more, arrange a visit or a video call — or fill in the expression-of-interest form and we\'ll call you.'],
+ call:['Τηλεφώνησε','Call'],form:['Φόρμα εκδήλωσης ενδιαφέροντος','Expression-of-interest form'],
+ // food modal
+ fdTitle:['Ένα σακί τροφή για {n}','A bag of food for {n}'],
+ fdText:['Κάθε σακί τροφής ταΐζει τα σκυλάκια μας για μέρες. Κάνε μια κατάθεση σε έναν από τους λογαριασμούς για τροφή, γράφοντας στην αιτιολογία:','Every bag of food feeds our dogs for days. Make a transfer to one of the food accounts, writing in the description:'],
+ // treat modal
+ trTitle:['Φάρμακα για {n}','Medicine for {n}'],
+ trText:['Οι δωρεές για ειδική τροφή και θεραπείες που δεν καλύπτει ο Δήμος πάνε σε αυτούς τους λογαριασμούς. Γράψε στην αιτιολογία:','Donations for special food and treatments that the municipality doesn\'t cover go to these accounts. Write in the description:'],
+ // godparent modal
+ gTitle:['{n}: γίνε ο νονός ή η νονά μου!','{n}: be my godparent!'],
+ gText:['Μέχρι να βρει σπίτι, μπορείς να είσαι η οικογένεια αυτού του σκυλιού από μακριά: ένα μικρό μηνιαίο ποσό που καλύπτει τροφή και φροντίδα.','Until they find a home, you can be their family from afar: a small monthly amount that covers food and care.'],
+ gS1:['Διάλεξε ένα ποσό που σου ταιριάζει, για όσους μήνες θέλεις.','Choose an amount that suits you, for as many months as you like.'],
+ gS2:['Στο e-banking σου φτιάξε πάγια εντολή (μηνιαία μεταφορά) προς έναν λογαριασμό τροφής, με αιτιολογία:','In your e-banking, set up a standing order (monthly transfer) to one of the food accounts, with the description:'],
+ gS3:['Στείλε μας ένα μήνυμα ή πάρε τηλέφωνο, για να σε ευχαριστήσουμε και να σου στέλνουμε νέα και φωτογραφίες κάθε μήνα!','Send us a message or call, so we can thank you and send you news and photos every month!'],
+ gTiers:['€10 / μήνα','€20 / μήνα','€30 / μήνα'],gTiersEn:['€10 / month','€20 / month','€30 / month'],
+ gBeta:['Το πρόγραμμα νονών ξεκινά τώρα — πες μας τη γνώμη σου!','The godparent programme is just starting — tell us what you think!'],
+ refFood:['ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ – {n}','FOR FRIENDS OF STRAYS OF KOMOTINI – {n}'],refMed:['ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ – Θεραπεία {n}','FOR FRIENDS OF STRAYS OF KOMOTINI – Treatment {n}'],refGod:['ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ – Νονός {n}','FOR FRIENDS OF STRAYS OF KOMOTINI – Godparent {n}'],
+ // strip on home
+ s1t:['Υιοθέτησε','Adopt'],s1:['Δώσε σε ένα σκυλάκι τον καναπέ που του αξίζει — και άνοιξε χώρο για ένα άρρωστο αδέσποτο.','Give a dog the couch they deserve — and free up space for a sick stray.'],
+ s2t:['Τάισε','Feed'],s2:['Στείλε ένα σακί τροφή ή φάρμακα. Κάθε δωρεά μετράει.','Send a bag of food or medicine. Every donation counts.'],
+ s3t:['Γίνε νονός / νονά','Be a godparent'],s3:['Στήριξε ένα συγκεκριμένο σκυλάκι κάθε μήνα, μέχρι να βρει σπίτι.','Support one specific dog every month, until they find a home.'],
+ // mission
+ mIntro:['Το καταφύγιο ξεκίνησε με έναν απλό σκοπό: να μαζέψουμε σκυλάκια από τον δρόμο και να τους δώσουμε ένα ασφαλές μέρος για να γιατρευτούν.','This shelter started with one simple purpose: to take dogs off the street and give them a safe space to heal.'],
+ mProb:['Όμως οι υιοθεσίες έχουν επιβραδυνθεί. Κανείς δεν υιοθετεί μεγάλα, μαύρα, ενήλικα σκυλιά που δεν είναι ράτσας. Έτσι δημιουργήθηκε ένα μποτιλιάρισμα: υγιή, πανέμορφα σκυλιά μένουν κολλημένα στο καταφύγιο και μεγαλώνουν εκεί — κάποια ίσως περάσουν όλη τους τη ζωή εκεί. Και δεν μένει χώρος για τα πραγματικά άρρωστα αδέσποτα που χρειάζονται να γιατρευτούν.','But adoptions have slowed down. Nobody adopts big, black, adult dogs that aren\'t purebred. So now there\'s a bottleneck: healthy, beautiful dogs are stuck in the shelter, growing old there — some will probably spend their whole life there. And there\'s no space left for the truly sick strays who need to heal.'],
+ street:['Δρόμος','Street'],shelter:['Καταφύγιο','Shelter'],home:['Σπίτι','Home'],noSpace:['δεν υπάρχει χώρος','no space'],noAdopt:['λίγες υιοθεσίες','few adoptions'],
+ m1t:['Υιοθεσίες','Adoptions'],m1:['Να βρουν σπίτι τα σκυλάκια που περιμένουν — ώστε να ανοίξει χώρος για εκείνα που χρειάζονται βοήθεια.','Find homes for the dogs who are waiting — so there is space for the ones who need help.'],
+ m2t:['Τροφή και φάρμακα','Food and medicine'],m2:['Να μαζέψουμε δωρεές για να ταΐζουμε και να φροντίζουμε τα σκυλάκια που ήδη έχουμε, και να αγοράζουμε φάρμακα για τα άρρωστα.','Collect donations to feed and treat the dogs we already have, and buy medicine for the sick ones.'],
+ m3t:['Καλύτερες συνθήκες','Better conditions'],m3:['Να φτιάξουμε καλύτερες συνθήκες για τα σκυλάκια που μένουν στο καταφύγιο, για όσο καιρό χρειαστεί να μείνουν.','Create better conditions for the dogs stuck in our shelter, for as long as they have to stay.'],
+ wT:['Οι συνθήκες σήμερα','Conditions today'],
+ w1:['Θα είμαστε ειλικρινείς: όλα στο καταφύγιο είναι αυτοσχέδια. Δεν έχουμε αρκετά σπιτάκια. Είναι ένας ανοιχτός χώρος, εκτεθειμένος στη βροχή, στο κρύο και στο χιόνι.','We\'ll be honest: everything at the shelter is improvised. We don\'t have enough dog houses. It\'s an open space, exposed to the rain, the cold and the snow.'],
+ w2:['Τον χειμώνα η θερμοκρασία πέφτει ως και τους −10°C, και η βροχή, το χιόνι και ο αέρας δημιουργούν πολλά προβλήματα. Το καλοκαίρι φτάνει τους 40°C. Ψάχνουμε λύσεις για να κάνουμε πιο εύκολη τη ζωή των σκύλων που μένουν στο καταφύγιο, όσο κάνουν θεραπεία ή περιμένουν να υιοθετηθούν.','In winter the temperature drops as low as −10°C, and the rain, snow and wind cause many problems. In summer it reaches 40°C. We are looking for solutions to make life better for the dogs stuck in the shelter while they are in treatment or waiting to be adopted.'],winterL:['χειμώνας','winter'],summerL:['καλοκαίρι','summer'],
+ wPh:['Το καταφύγιο σήμερα','The shelter today'],
+ gT:['Τι θέλουμε να φτιάξουμε','What we want to do'],gIntro:['Ψάχνουμε ακόμα τις καλύτερες λύσεις για να γίνει ο χώρος καλύτερος για τα σκυλιά. Αυτές είναι οι ιδέες μας:','We are still figuring out the best solutions to make the space better for the dogs. These are our ideas:'],
+ g1t:['Προστασία από βροχή, χιόνι και ζέστη','Protection from rain, snow and heat'],g1:['Σκέπαστρα πάνω από τα σπιτάκια από πάνελ πολυουρεθάνης σε ανοιχτό χρώμα, ή μεγάλα σπίτια που χωράνε 4-5 σκυλιά σε κάθε χώρο.','Covers over the dog houses made of light-coloured polyurethane panels, or big houses that fit 4-5 dogs in each section.'],
+ g2t:['Μια επιπλέον στρώση στα σπιτάκια','An extra layer on the dog houses'],g2:['Για να μη μπαίνει η βροχή μέσα στα σπιτάκια, και όπου γίνεται μόνωση για το κρύο και τη ζέστη.','So the rain stops getting into the little houses, and insulation where possible against the cold and heat.'],
+ g3t:['Φτιάχνουμε το έδαφος','Fixing the ground'],g3:['Τέλος στις λακκούβες, τη λάσπη και τα νερά.','An end to the holes, the mud and the puddles.'],
+ gfm:['Η καμπάνια μας ανοίγει σύντομα','Our campaign opens soon'],gfmGo:['Στήριξε την καμπάνια','Support the campaign'],donateNow:['Κάνε δωρεά τώρα','Donate now'],
+ wEnd:['Θέλουμε να κάνουμε πραγματικές αλλαγές, για ένα καλύτερο αύριο — για αυτά και για όσα θα έρθουν.','We want to make real changes for a better future — for them, and for the ones still to come.'],
+ // help
+ hT:['Βοηθήστε μας να τα βοηθήσουμε!','Help us help them!'],
+ calT:['Ημερολόγιο 2027','Calendar 2027'],calTxt:['12 μήνες με τα σκυλάκια μας, με ένα όμορφο απόφθεγμα για κάθε μήνα. Ένα δώρο για εσένα ή για κάποιον που αγαπάς.','12 months with our dogs, and a lovely quote for every month. A gift for you or for someone you love.'],calPrice:['12€ το ένα · 2 για 20€','€12 each · 2 for €20'],calNote:['Όλα τα έσοδα πηγαίνουν σε τροφή και θεραπείες για τα σκυλάκια και γατάκια του καταφυγίου.','All proceeds go to food and treatments for the shelter\'s dogs and cats.'],calBtn:['Κράτησε το δικό σου','Reserve yours'],calHow:['Συμπλήρωσε τη φόρμα και θα σου δείξει πώς να πληρώσεις. Παραλαβή στην Κομοτηνή ή αποστολή σε όλη την Ελλάδα.','Fill in the form and it will show you how to pay. Pickup in Komotini or delivery anywhere in Greece.'],hFood:['Δώρισε τροφή','Donate to feed'],hFoodIntro:['Οι δωρεές πηγαίνουν απευθείας στο pet shop της Αντιγόνης Μουχτάρη, που μας παραχωρεί την τροφή για τα αδέσποτα ζωάκια.','Donations go directly to the pet shop of Antigoni Mouchtari, which provides food for our strays and rescues.'],hRefFood:['Απαραίτητο: γράψτε στην αιτιολογία κατάθεσης «ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ». Αλλιώς το pet shop δεν θα ξέρει για ποιον είναι η δωρεά και δεν θα πάει στον λογαριασμό μας.','Description is required: please write "FOR FRIENDS OF STRAYS OF KOMOTINI". Otherwise the pet shop won\'t know who the donation is for, and it won\'t go to our tab.'],irisNote:['Για μεταφορά με IRIS, ενημερώστε μας με μήνυμα στο {n} για τη μεταφορά σας (με την αιτιολογία ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ).','If you send via IRIS, please let us know with a message to {n} (with the description FRIENDS OF STRAYS OF KOMOTINI).'],hMeds:['Δωρεά για ειδική τροφή και θεραπείες','Donate for special food and treatments'],hMedsIntro:['Οι δωρεές πηγαίνουν απευθείας στο Pet Shop Farmalin του Τζοσκούν Αχμέτ, όπου αγοράζονται τα φάρμακα για τα αδέσποτα ζωάκια μας.','Donations go directly to the pet shop Farmalin by Amet Tzoskoyn, which provides meds and treatments for our strays and rescues.'],hMedsNote:['Για τις θεραπείες και την ειδική τροφή που δεν καλύπτει ο Δήμος — και είναι πολλές.','For the treatments and special food that the municipality doesn\'t cover — and there are many.'],
+ hRef:['Γράψτε στην αιτιολογία κατάθεσης: «Φίλοι Αδέσποτων Κομοτηνής»','Description (required): "Filoi adespoton Komotini" or "Friends of strays Komotini"'],
+ hGodT:['Γίνε νονός ή νονά ενός σκυλιού','Become a dog\'s godparent'],hGod:['Διάλεξε ένα σκυλάκι από τον κατάλογο και πάτησε «Γίνε νονός / νονά» στη σελίδα του.','Pick a dog from the catalogue and tap "Become a godparent" on their page.'],
+ // faq
+ q1:['Ποιός αναλαμβάνει την διαδικασία αποπαρασίτωσης, τσιπαρίσματος και εμβολιασμού;','Who takes care of the deworming, chip placement and vaccination of the dog to be adopted?'],
+ a1:['Όλα τα σκυλάκια δίνονται αποπαρασιτωμένα, εμβολιασμένα και τσιπαρισμένα.','All of the dogs given for adoption are dewormed, vaccinated and chipped.'],
+ q2:['Πώς μπορώ να βοηθήσω με προσωρινή φιλοξενία;','How can I help with temporary fostering?'],
+ a2:['Οποιαδήποτε στήριξη και ειδικά φιλοξενία είναι πολύτιμη. Απλά πάρτε τηλέφωνο σε ένα από τα τηλέφωνα επικοινωνίας!','Any support, especially with fostering, is invaluable! Just call any of the phone numbers below.'],
+ q3:['Μένω μακριά από την Κομοτηνή. Μπορώ να υιοθετήσω;','I live far from Komotini. Can I adopt?'],
+ a3:['Ναι! Τα σκυλάκια μας μπορούν να ταξιδέψουν σε όλη την Ελλάδα με pet taxi. Εμείς κανονίζουμε τη μεταφορά και το κόστος της το καλύπτει ο υιοθετών.','Yes! Our dogs can travel all over Greece by pet taxi. We arrange the transport, and the adopter pays for it.'],
+ q4:['Μπορώ να υιοθετήσω από το εξωτερικό;','Can I adopt from abroad?'],
+ a4:['Ναι. Σκυλάκια μας έχουν ήδη υιοθετηθεί στο εξωτερικό. Μπορούμε να κανονίσουμε τη μεταφορά τους στις Βρυξέλλες, την Ολλανδία, τη Γερμανία κ.ά., με όλες τις νόμιμες προϋποθέσεις.','Yes. Our dogs have already been adopted abroad. We can arrange their transport to Brussels, the Netherlands, Germany and more, with all the legal requirements.'],
+ favs:['Τα αγαπημένα μου','My favourites'],noFavs:['Πάτησε την καρδούλα σε ένα σκυλάκι για να το κρατήσεις εδώ.','Tap the heart on a dog to keep them here.'],
+ save:['Αποθήκευση','Save'],saved:['Αποθηκεύτηκε','Saved'],share:['Μοιράσου τον/την','Share this dog'],linkCopied:['Ο σύνδεσμος αντιγράφηκε!','Link copied!'],
+ shareMsg:['Γνώρισε {n} — ψάχνει σπίτι στην Κομοτηνή!','Meet {n} — looking for a home in Komotini!'],
+ nights:['{n} περιμένει εδώ','{n} has been waiting here for'],nightsN:['νύχτες','nights'],nightsEnd:['Μια οικογένεια μπορεί να το αλλάξει αυτό.','One family can change that.'],
+ feedMe:['Τάισέ με','Feed me'],
+hIntro:['Αυτά τα σκυλιά εγκαταλείφθηκαν, τραυματίστηκαν, ξεχάστηκαν. Τώρα εξαρτώνται από εμάς 🐾❤️','These dogs were abandoned, injured, forgotten. Now they depend on us 🐾❤️'],altBowl:['Κουτάβι δίπλα σε άδειο μπολ φαγητού','A puppy next to an empty food bowl'],
+ altDrone:['Το καταφύγιο από ψηλά, στους πρόποδες των βουνών της Κομοτηνής','The shelter from above, at the foot of the mountains near Komotini'],
+ altBruno:['Ο Μπρούνο στο καταφύγιο','Bruno at the shelter'],
+ ppT:['Δωρεά με κάρτα ή PayPal','Donate by card or PayPal'],ppText:['Από οποιαδήποτε χώρα, με PayPal ή με χρεωστική / πιστωτική κάρτα.','From any country, with PayPal or a debit / credit card.'],
+ bagT:['Αγόρασε ένα ή περισσότερα σακιά τροφής','Buy one or more bags of food'],bagPrice:['€{n} το σακί · μία φορά','€{n} per bag · one time'],bagTotal:['Σύνολο: €{n}','Total: €{n}'],bagNote:['Ένα σακί ταΐζει περίπου 1 σκύλο για έναν μήνα.','One bag feeds roughly 1 dog for a month.'],bags:['Σακιά','Bags'],bagHow:['Στο PayPal διάλεξε «Other» και γράψε {n}.','On PayPal choose "Other" and type {n}.'],
+ monT:['Γίνε νονός / νονά','Become a godparent'],monPrice:['Μηνιαία δωρεά','Monthly donation'],monHow:['Στο PayPal διάλεξε «Monthly» και το ποσό που θέλεις. Μπορείς να το σταματήσεις όποτε θέλεις.','On PayPal choose "Monthly" and the amount you like. You can stop it whenever you want.'],
+ ppBtn:['Δωρεά με PayPal ή κάρτα','Donate with PayPal or card'],orBank:['Ή με τραπεζική μεταφορά:','Or by bank transfer:'],orOrder:['Ή με πάγια εντολή από την τράπεζά σου:','Or with a standing order from your bank:'],
+ bagDog:['Αγόρασέ μου ένα σακί τροφή!','Buy me a bag of food!'],monDog:['Τάισέ με κάθε μήνα!','Feed me every month!'],tellUs:['Μετά τη δωρεά, στείλε μας μήνυμα με το όνομα του σκύλου, για να σε ευχαριστήσουμε και να σου στέλνουμε νέα και φωτογραφίες!','After donating, send us a message with the dog\'s name, so we can thank you and send you news and photos!'],
+ gpT:['Γίνε νονός ή νονά','Become a godparent'],
+ gpIntro:['Διάλεξε ένα σκυλάκι και στήριξέ το μέχρι να βρει σπίτι. Για ευχαριστώ, θα λάβεις το δικό σου σήμα νονού ή νονάς με τη φωτογραφία του!','Choose a dog and support them until they find a home. As a thank you, you\'ll receive your own godparent badge with their photo!'],
+ gpPick:['1. Διάλεξε σκυλάκι','1. Choose a dog'],gpChoose:['— Διάλεξε —','— Choose —'],gpYou:['Είσαι:','You are:'],gpF:['Νονά','Godmother'],gpM:['Νονός','Godfather'],
+ gpBadgeCap:['Αυτό είναι το σήμα που θα λάβεις','This is the badge you\'ll receive'],
+ gpHow:['2. Πώς θέλεις να βοηθήσεις;','2. How would you like to help?'],gpMonthly:['Κάθε μήνα','Every month'],gpOnce:['Μία πληρωμή για αρκετούς μήνες','One payment for several months'],
+ gpMonthlyTxt:['Στο PayPal διάλεξε «Monthly» και γράψε {n} (ένα σακί τροφή τον μήνα) ή όποιο ποσό θέλεις. Μπορείς να το σταματήσεις όποτε θέλεις.','On PayPal choose "Monthly" and type {n} (one bag of food a month) or any amount you like. You can stop it whenever you want.'],
+ gpFeed:['Τάισέ με για τους επόμενους','Feed me for the next'],gpMonths:['μήνες','months'],gpOnceTxt:['Στο PayPal διάλεξε «One-Time», μετά «Other» και γράψε {n}.','On PayPal choose "One-Time", then "Other" and type {n}.'],
+ gpTell:['3. Στείλε μας μήνυμα για να σου στείλουμε το σήμα σου:','3. Send us a message so we can send you your badge:'],
+ gpMsg:['Γεια σας! Έκανα δωρεά για να γίνω {n}. Το όνομά μου είναι: ','Hi! I donated to become {n}. My name is: '],
+ gpSms:['Στείλε SMS','Send SMS'],gpPickFirst:['Διάλεξε πρώτα ένα σκυλάκι για να δεις το σήμα σου.','Choose a dog first to see your badge.'],
+ cT:['Επικοινωνία','Contact'],cText:['Πάρτε μας τηλέφωνο ή συμπληρώστε την φόρμα επικοινωνίας.','Call us or fill in the contact form.'],openForm:['Άνοιξε τη φόρμα','Open the form']
+};
+
+/* ================= ENGINE ================= */
+let L='el';try{L=localStorage.getItem('fak-lang')||'el'}catch(e){}
+const li=()=>L==='el'?0:1;
+const t=(k,n)=>{const v=T[k];const s=v?v[li()]:k;return n==null?s:s.replace('{n}',n)};
+const tx=a=>Array.isArray(a)?(a[li()]||a[0]||''):(a||'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+const sorted=()=>DOGS.slice().sort((a,b)=>(b.top?1:0)-(a.top?1:0)||a.order-b.order);
+const ph=(d,cls='',i=1,full,small)=>d.photos>=i
+ ?`<div class="ph ${cls}" style="--c:${d.coat}"><img src="photos/${d.slug}/${i===1&&!full?'t':(small?i+'s':i)}.webp" alt="${esc(tx(d.name))}" loading="lazy"${full&&d.pos?` style="object-position:${d.pos}"`:''}></div>`
+ :`<div class="ph ${cls}" style="--c:${d.coat};color:${dark(d.coat)?'#f3e6d6':'#5a3a24'}"><svg><use href="#pup"/></svg></div>`;
+function dark(h){const n=parseInt(h.slice(1),16);return((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)<90}
+const tagFor=d=>{const a=[];if(d.status==='adopted')a.push(`<span class="tag sage">${t('adopted')}</span>`);if(d.street)a.push(`<span class="tag">${t('onStreet')}</span>`);if(d.status==='treat')a.push(`<span class="tag sky">${t('inTreat')}</span>`);if(!a.length&&d.ready)a.push(`<span class="tag sun">${t('ready')}</span>`);if(!a.length&&d.waiting>=2)a.push(`<span class="tag">${t('waitY',d.waiting)}</span>`);return a.length?`<span class="tags">${a.join('')}</span>`:''};
+const sub=d=>[d.sex?t(d.sex):'',tx(d.age)].filter(Boolean).join(' · ');
+
+let filt='all';
+const FILTERS=[['all',d=>1],['puppy',d=>d.group==='puppy'],['young',d=>d.group==='young'],['adult',d=>d.group==='adult'],['senior',d=>d.group==='senior'],['small',d=>d.size==='s'],['medium',d=>d.size==='m'],['large',d=>d.size==='l'],['longest',d=>d.waiting>=2]];
+
+/* favourites — kept in this visitor's browser only */
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('fak-favs')||'[]')}catch(e){}
+const isFav=s=>FAV.includes(s);
+function toggleFav(s){FAV=isFav(s)?FAV.filter(x=>x!==s):FAV.concat(s);try{localStorage.setItem('fak-favs',JSON.stringify(FAV))}catch(e){}}
+FILTERS.push(['favs',d=>isFav(d.slug)]);
+const toastEl=document.getElementById('toast');
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.k);toast.k=setTimeout(()=>toastEl.classList.remove('show'),1800)};
+const favBtn=d=>`<button class="fav${isFav(d.slug)?' on':''}" data-fav="${d.slug}" aria-pressed="${isFav(d.slug)}" aria-label="${t('save')}"><svg><use href="#heart"/></svg></button>`;
+const link=d=>location.href.split('#')[0]+'#dog-'+d.slug;
+
+function bubble(d,i){return `<div class="bubble${d.top?' big':''}" style="--i:${i||0}">${favBtn(d)}<a href="#dog-${d.slug}">${tagFor(d)}${ph(d)}<b>${esc(tx(d.name))}</b><small>${esc(sub(d))}</small></a></div>`}
+
+function home(){
+ const f=FILTERS.find(x=>x[0]===filt)[1];
+ const list=sorted().filter(d=>d.status!=='adopted'&&f(d));
+ const happy=DOGS.filter(d=>d.status==='adopted');
+ const hp=sorted().filter(d=>d.top).slice(0,3);
+ return `<section class="hero"><svg class="paws" aria-hidden="true">${[[8,20],[22,70],[48,12],[70,60],[90,25],[60,88]].map(([x,y])=>`<use href="#paw" x="${x}%" y="${y}%" width="46" height="46"/>`).join('')}</svg>
+ <div class="wrap"><div><h1>${t('name')}</h1><p style="font-size:21px;font-weight:800">${t('tagline')}</p><p>${t('intro')}</p><p class="dream">${t('dream')}</p>
+ <div class="ctaRow"><a class="btn" href="#catalog"><svg><use href="#paw"/></svg>${t('meet')}</a><a class="btn ghost" href="#help"><svg><use href="#heart"/></svg>${t('helpUs')}</a></div></div>
+ <div class="heroPups">${hp.map(d=>ph(d)).join('')}</div></div></section>
+ <section class="band" id="catalog"><div class="wrap">
+ <div class="catHead"><div><h2>${t('stars')}</h2><p style="margin:0;color:var(--soft)">${t('tapDog')}</p><p style="margin:4px 0 0;font-weight:800;color:var(--coral)">${t('moreSoon')}</p></div></div>
+ <div class="chips">${FILTERS.map(([k])=>`<button class="chip${k===filt?' on':''}" data-f="${k}">${t(k)}</button>`).join('')}</div>
+ ${list.length?`<div class="mosaic">${list.map(bubble).join('')}</div>`:`<p class="empty">${t(filt==='favs'?'noFavs':'noMatch')}</p>`}
+ </div></section>
+ <section class="wrap"><div class="strip">
+ ${[['heart','s1t','s1','#catalog'],['bowl','s2t','s2','#help'],['star','s3t','s3','#help']].map(([i,a,b,h])=>`<div><span class="ico"><svg><use href="#${i}"/></svg></span><h3>${t(a)}</h3><p style="margin:0">${t(b)}</p><a href="${h}" style="font-weight:800">→</a></div>`).join('')}
+ </div></section>
+ ${happy.length?`<section class="band"><div class="wrap"><h2>${t('happy')} 🥳</h2><div class="mosaic">${happy.map(bubble).join('')}</div></div></section>`:''}`;
+}
+
+function dogPage(d){
+ const yn=v=>v===1?`<span class="yes">✓ ${t('yes')}</span>`:'';
+ const facts=[['fAge',esc(tx(d.age))],['fSex',d.sex?t(d.sex):''],['fSize',d.size?t({s:'s',m:'md',l:'l'}[d.size]):''],['fWeight',esc(tx(d.weight))],['fColour',esc(tx(d.colour))],
+  ['fSter',yn(d.ster)],['fVacc',yn(d.vacc)],['fChip',yn(d.chip)],['fDew',yn(d.dew)],['fGood',d.good.map(g=>t('g_'+g)).join(', ')],['fWhere',t('where')]].filter(f=>f[1]);
+ const n=d.photos||1,thumbs=Array.from({length:d.photos?n:4},(_,i)=>i+1);
+ const story=d.story?tx(d.story).split('\n\n').map(p=>`<p>${esc(p)}</p>`).join(''):`<p>${t(d.sex==='f'?'soonF':'soon')}</p>`;
+ const badges=[d.street?`<span class="badge hot">${t('onStreet')}</span>`:'',d.ready&&d.status==='adopt'?`<span class="badge" style="background:var(--sun);border-color:var(--sun);color:var(--sunInk)">${t('ready')}</span>`:'',d.status==='treat'?`<span class="badge hot">${t('inTreat')}</span>`:'',d.status==='adopted'?`<span class="badge hot">${t('adopted')}</span>`:'',d.waiting>=2?`<span class="badge hot">${t('waitY',d.waiting)}</span>`:'',d.sex?`<span class="badge">${t(d.sex)}</span>`:'',d.size?`<span class="badge">${t({s:'s',m:'md',l:'l'}[d.size])}</span>`:''].join('');
+ return `<section class="band"><div class="wrap"><a class="back" href="#catalog">${t('back')}</a>
+ <div class="dog"><div class="gal"><div id="mainPh">${ph(d,'sq main',1,1)}</div>
+  ${n>1||!d.photos?`<div class="thumbs" role="list">${thumbs.map(i=>`<button data-i="${i}" class="${i===1?'on':''}" aria-label="${i}">${ph(d,'',i,0,1)}</button>`).join('')}</div>`:''}
+  ${d.photos?(d.grown?`<p class="draftnote">${t('grown')}</p>`:''):`<p class="draftnote">${t('photoSoon')}</p>`}</div>
+ <div><h1>${esc(tx(d.name))}</h1>${tx(d.quirk)?`<div class="quirk">${esc(tx(d.quirk))}</div>`:''}<div class="badges">${badges}</div>
+  ${d.waiting>=2&&d.status!=='adopted'?`<div class="nights">${t('nights',esc(tx(d.name)))} <b>${(d.waiting*365).toLocaleString(L==='el'?'el-GR':'en-GB')}</b> ${t('nightsN')}. <span style="font-weight:600;font-family:Nunito,sans-serif;font-size:16px">${t('nightsEnd')}</span></div>`:''}
+  <h3>${t(d.sex==='f'?'aboutF':'about')}</h3>${story}
+  ${d.treat?`<div class="goal"><b>${esc(tx(d.treat.txt))}</b>${d.treat.goal?`<br>${t('treatGoal',d.treat.goal)}`:''}</div>`:''}
+  <dl class="facts">${facts.map(([k,v])=>`<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  ${d.status==='adopted'?'':`<div class="acts${d.status==='treat'?'':' three'}">
+   <button class="btn coral" data-m="interest"><svg><use href="#heart"/></svg>${t('aInterest')}</button>
+   <button class="btn" data-m="food"><svg><use href="#bowl"/></svg>${t('aFood')}</button>
+   ${d.status==='treat'?`<button class="btn coral" data-m="treat"><svg><use href="#pill"/></svg>${t('aTreat')}</button>`:''}
+   <button class="btn sage" data-m="god"><svg><use href="#star"/></svg>${t('aGod')}</button></div>`}
+  <div class="tools"><button class="btn ghost" data-fav="${d.slug}" aria-pressed="${isFav(d.slug)}"><svg style="color:${isFav(d.slug)?'var(--coral)':'currentColor'}"><use href="#heart"/></svg>${isFav(d.slug)?t('saved'):t('save')}</button>
+   <button class="btn ghost" data-share="1">${t('share')}</button>
+   <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg',tx(d.name))+' '+link(d))}">WhatsApp</a>
+   <a class="btn ghost" href="viber://forward?text=${encodeURIComponent(t('shareMsg',tx(d.name))+' '+link(d))}">Viber</a>
+   <a class="btn ghost" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link(d))}"><svg><use href="#fb"/></svg>Facebook</a></div>
+ </div></div>
+ ${d.status==='adopted'?'':`<div class="sticky"><button class="btn coral" data-m="interest"><svg><use href="#heart"/></svg>${t('aInterest')}</button><button class="btn" data-m="food"><svg><use href="#bowl"/></svg>${t('feedMe')}</button></div>`}
+ ${d.video?`<div class="video"><h2>${t('videoT')}</h2><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="${esc(tx(d.name))}" allowfullscreen loading="lazy"></iframe></div></div>`:''}
+ </div></section>`;
+}
+
+function mission(){
+ const node=(c,k)=>`<div class="node"><div class="ph" style="--c:${c};color:#5a3a24"><svg><use href="#pup"/></svg></div>${t(k)}</div>`;
+ const flakes=Array.from({length:40},(_,i)=>`<circle cx="${(i*37)%100}%" cy="${(i*53)%100}%" r="${1+(i%3)}" fill="#fff" opacity="${.25+(i%4)*.12}"/>`).join('');
+ return `<section class="band"><div class="wrap"><h1>${t('nMission')}</h1><img class="drone" src="images/shelter-drone.webp" alt="${t('altDrone')}"><div class="dhero" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"><div><p style="font-size:19px">${t('mIntro')}</p><p>${t('mProb')}</p></div><img src="images/mission-bruno.webp" alt="${t('altBruno')}" loading="lazy"></div>
+ <div class="flow">${node('#c9c2b8','street')}<div class="arrow"><span>→</span><i>✕</i><small>${t('noSpace')}</small></div>${node('#ffcf4a','shelter')}<div class="arrow"><span>→</span><i>✕</i><small>${t('noAdopt')}</small></div>${node('#8fc39a','home')}</div>
+ <div class="three">${[1,2,3].map(i=>`<div class="card"><span class="num">${i}</span><h3>${t('m'+i+'t')}</h3><p style="margin:0">${t('m'+i)}</p></div>`).join('')}</div></div></section>
+ <section class="band winter"><svg class="snow" aria-hidden="true">${flakes}</svg><div class="wrap">
+ <div class="wgrid"><div><h2>${t('wT')}</h2><div class="temps"><div><div class="cold">−10°C</div><span>${t('winterL')}</span></div><div><div class="cold hot">40°C</div><span>${t('summerL')}</span></div></div></div><div><p>${t('w1')}</p><p>${t('w2')}</p></div></div>
+ <div class="pics">${[1,2,3,4,5].map(i=>`<img src="images/cond-${i}.webp" alt="${t('wPh')}" loading="lazy">`).join('')}</div>
+ <h2 style="margin-top:40px">${t('gT')}</h2><p>${t('gIntro')}</p>
+ <div class="goals">${[1,2,3].map(i=>`<div><b>${t('g'+i+'t')}</b>${t('g'+i)}</div>`).join('')}</div>
+ <p style="font-size:19px;font-weight:700">${t('wEnd')}</p>
+ <div class="ctaRow">${GOFUNDME?`<a class="btn coral" href="${esc(GOFUNDME)}">${t('gfmGo')}</a>`:`<span class="btn ghost" style="opacity:.8">${t('gfm')}</span>`}<a class="btn" style="background:#ffcf4a;color:#2b1d14" href="#help">${t('donateNow')}</a></div>
+ </div></section>`;
+}
+
+const ibans=(o,ref)=>`<p class="note">${t('hRefFood')}</p>${o.accounts.map(([b,i])=>`<div class="iban"><span><small>${esc(tx(b))}</small>${esc(i)}</span><button class="copy" data-c="${esc(i)}">${t('copy')}</button></div>`).join('')}
+ <p><b>${t('holder')}:</b> ${esc(o.holder)}</p>${ref?`<div class="iban"><span><small>${t('ref')}</small>${esc(ref)}</span><button class="copy" data-c="${esc(ref)}">${t('copy')}</button></div>`:''}`;
+
+const ppCard=(title,price,how,icon,photo,qty)=>`<div class="pp">${photo?`<img src="${photo}" alt="" loading="lazy">`:`<span class="ico"><svg><use href="#${icon}"/></svg></span>`}<div><h3>${title}</h3><p class="ppPrice">${price}</p>${qty?`<p class="bagNote">${t('bagNote')}</p><div class="qty" data-n="1"><span>${t('bags')}</span><button type="button" data-q="-1" aria-label="−">−</button><b class="qn">1</b><button type="button" data-q="1" aria-label="+">+</button><span class="qt">${t('bagTotal',BAG_PRICE)}</span></div><p class="qh">${t('bagHow',BAG_PRICE)}</p>`:`<p>${how}</p>`}<a class="btn coral" href="${PAYPAL}">${t('ppBtn')}</a></div></div>`;
+const GEN={monica:'της Μόνικας',canela:'της Κανέλας',hera:'της Ήρας',manthos:'του Μάνθου',markos:'του Μάρκου',iasonas:'του Ιάσονα',frixos:'του Φρίξου',trelos:'του Τρελού',nefeli:'της Νεφέλης',eva:'της Εύας'};
+const roleTxt=(d,r)=>L==='el'?(r==='f'?'Νονά ':'Νονός ')+(GEN[d.slug]||((d.sex==='f'?'της ':'του ')+d.name[0])):d.name[1]+'\'s '+(r==='f'?'godmother':'godfather');
+const G={slug:'',role:'f',mode:'month',months:5};
+const badge=d=>`<div class="gbadge"><div class="gb-ph">${ph(d)}</div><div class="gb-rib">${esc(roleTxt(d,G.role))}</div><div class="gb-foot"><svg><use href="#paw"/></svg>${t('name')} · ${new Date().getFullYear()}</div></div>`;
+function godBox(fixed){
+ const d=fixed||DOGS.find(x=>x.slug===G.slug);
+ const opts=sorted().filter(x=>x.status!=='adopted').map(x=>`<option value="${x.slug}"${d&&x.slug===d.slug?' selected':''}>${esc(tx(x.name))}</option>`).join('');
+ const msg=d?t('gpMsg',roleTxt(d,G.role)):'';
+ const total=G.months*BAG_PRICE;
+ return `<div class="gbox" data-fixed="${fixed?fixed.slug:''}">
+  ${fixed?'':`<label class="gl">${t('gpPick')}<select data-gdog><option value="">${t('gpChoose')}</option>${opts}</select></label>`}
+  <div class="gl">${t('gpYou')} <span class="seg">${['f','m'].map(r=>`<button type="button" data-grole="${r}" class="${G.role===r?'on':''}">${t(r==='f'?'gpF':'gpM')}</button>`).join('')}</span></div>
+  ${d?`<div class="gbwrap">${badge(d)}<p class="draftnote" style="text-align:center">${t('gpBadgeCap')}</p></div>`:`<p class="empty">${t('gpPickFirst')}</p>`}
+  <h3>${t('gpHow')}</h3>
+  <div class="seg wide">${['month','once'].map(m=>`<button type="button" data-gmode="${m}" class="${G.mode===m?'on':''}">${t(m==='month'?'gpMonthly':'gpOnce')}</button>`).join('')}</div>
+  ${G.mode==='month'?`<p>${t('gpMonthlyTxt',BAG_PRICE)}</p>`:`<div class="qty"><span>${t('gpFeed')}</span><button type="button" data-gm="-1">−</button><b class="qn">${G.months}</b><button type="button" data-gm="1">+</button><span>${t('gpMonths')}</span><span class="qt">${t('bagTotal',total)}</span></div><p>${t('gpOnceTxt',total)}</p>`}
+  <a class="btn coral" href="${PAYPAL}">${t('ppBtn')}</a>
+  ${d?`<h3 style="margin-top:20px">${t('gpTell')}</h3><div class="iban"><span>${esc(msg)}…</span><button class="copy" data-c="${esc(msg)}">${t('copy')}</button></div><div class="ctaRow">${PHONES.map(p=>`<a class="btn ghost" href="sms:${p}?body=${encodeURIComponent(msg)}">${t('gpSms')} · ${p.replace('+30','+30 ')}</a>`).join('')}</div>`:''}
+ </div>`;
+}
+function rerenderGod(box){const f=box.dataset.fixed;box.outerHTML=godBox(f?DOGS.find(x=>x.slug===f):null)}
+document.body.addEventListener('change',e=>{const sel=e.target.closest('[data-gdog]');if(sel){G.slug=sel.value;rerenderGod(sel.closest('.gbox'))}});
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-grole],[data-gmode],[data-gm]');if(!b)return;
+ if(b.dataset.grole)G.role=b.dataset.grole;if(b.dataset.gmode)G.mode=b.dataset.gmode;if(b.dataset.gm)G.months=Math.min(24,Math.max(1,G.months+(+b.dataset.gm)));rerenderGod(b.closest('.gbox'))});
+function help(){return `<section class="band"><div class="wrap" style="max-width:860px"><div class="dhero"><div><h1>${t('hT')}</h1><p style="font-size:19px">${t('hIntro')}</p></div><img src="images/hero-bowl.webp" alt="${t('altBowl')}"></div>
+
+ <div class="acc" id="cal"><div class="calCard"><div class="calMock"><span class="calNail"></span><span class="calStr" style="transform:rotate(62deg)"></span><span class="calStr" style="transform:rotate(-62deg)"></span><div class="calRings"></div><div class="calPage"><img class="cov" src="images/calendar-cover.webp" alt="${t('calT')}"><div class="fade"></div><img class="lg" src="images/logo.png" alt=""><div class="tt"><small>Calendar 2027</small><b>Ημερολόγιο 2027</b></div></div></div>
+ <div><h2 style="font-size:24px">${t('calT')}</h2><p>${t('calTxt')}</p><p class="calPrice">${t('calPrice')}</p><a class="btn coral" href="${CAL_FORM}" target="_blank" rel="noopener">${t('calBtn')}</a><p style="margin-top:14px">${t('calHow')}</p><p><i>${t('calNote')}</i></p></div></div></div>
+ <div class="acc"><h2 style="font-size:24px">${t('ppT')}</h2><p>${t('ppText')}</p>${ppCard(t('bagT'),t('bagPrice',BAG_PRICE),'','bowl',BAG_PHOTO,1)}<p style="margin:14px 0 0">${t('tellUs')}</p></div>
+ <div class="acc" id="gp"><h2 style="font-size:24px">${t('gpT')}</h2><p>${t('gpIntro')}</p>${godBox(null)}</div>
+ <div class="acc"><h2 style="font-size:24px">${t('hFood')}</h2><p>${t('hFoodIntro')}</p>${ibans(FOOD)}<p>${t('irisNote','+30 697 431 1422')}</p><p>📍 ${esc(tx(FOOD.shop))}</p></div>
+ <div class="acc"><h2 style="font-size:24px">${t('hMeds')}</h2><p>${t('hMedsNote')}</p><p>${t('hMedsIntro')}</p>${ibans(MEDS)}<p>${t('irisNote','+30 690 752 8468')}</p><p>📍 ${esc(tx(MEDS.shop))}</p></div>
+ 
+ <div class="strip3">${[1,2,3,4].map(i=>`<img src="images/feed-${i}.webp" alt="" loading="lazy">`).join('')}</div><p><i>${t('verify')}</i></p><p style="font-weight:800">${t('thanks')}</p></div></section>`}
+
+function faq(){return `<section class="band"><div class="wrap" style="max-width:860px"><h1>${t('nFaq')}</h1>${[1,2,3,4].map(i=>`<details${i===1?' open':''}><summary>${t('q'+i)}</summary><p>${t('a'+i)}</p></details>`).join('')}</div></section>`}
+
+function contact(){return `<section class="band"><div class="wrap" style="max-width:860px"><h1>${t('cT')}</h1><p>${t('cText')}</p>
+ <div class="ctaRow" style="margin-bottom:22px">${PHONES.map(p=>`<a class="btn coral" href="tel:${p}"><svg><use href="#phone"/></svg>${p.replace('+30','+30 ')}</a>`).join('')}<a class="btn ghost" href="${CONTACT_FORM.replace('?embedded=true','')}">${t('openForm')}</a></div>
+ <iframe class="form" src="${CONTACT_FORM}" title="${t('cT')}" loading="lazy"></iframe></div></section>`}
+
+/* modals */
+const ov=document.getElementById('ov'),mb=document.getElementById('mbody');
+function openM(kind,d){
+ const n=esc(tx(d.name));let h='';
+ if(kind==='interest')h=`<h2>${t('iTitle',n)}</h2><p>${t('iText')}</p><div class="ctaRow">${PHONES.map(p=>`<a class="btn coral" href="tel:${p}"><svg><use href="#phone"/></svg>${p.replace('+30','+30 ')}</a>`).join('')}</div><div class="ctaRow"><a class="btn" href="${INTEREST_FORM}">${t('form')}</a></div>`;
+ if(kind==='food')h=`<h2>${t('fdTitle',n)}</h2>${ppCard(t('bagDog'),t('bagPrice',BAG_PRICE),'','bowl',BAG_PHOTO,1)}<p>${t('tellUs')}</p><h3 style="margin-top:22px">${t('orBank')}</h3><p>${t('fdText')}</p>${ibans(FOOD,t('refFood',tx(d.name)))}<p>${t('irisNote','+30 697 431 1422')}</p><p>${t('dropoff')}<br>📍 ${esc(tx(FOOD.shop))}</p><p><i>${t('verify')}</i></p>`;
+ if(kind==='treat')h=`<h2>${t('trTitle',n)}</h2>${d.treat?`<div class="goal"><b>${esc(tx(d.treat.txt))}</b>${d.treat.goal?`<br>${t('treatGoal',d.treat.goal)}`:''}</div>`:''}<p>${t('trText')}</p>${ibans(MEDS,t('refMed',tx(d.name)))}<p>${t('irisNote','+30 690 752 8468')}</p><p>📍 ${esc(tx(MEDS.shop))}</p><p><i>${t('verify')}</i></p>`;
+ if(kind==='god')h=`<h2>${t('gTitle',n)}</h2><p>${t('gpIntro')}</p>${godBox(d)}<h3 style="margin-top:22px">${t('orOrder')}</h3><ol class="steps"><li>${t('gS1')}<div class="tiers">${(L==='el'?T.gTiers:T.gTiersEn).map(x=>`<span>${x}</span>`).join('')}</div></li><li>${t('gS2')}${ibans(FOOD,t('refGod',tx(d.name)))}</li><li>${t('gS3')}<div class="ctaRow">${PHONES.map(p=>`<a class="btn coral" href="tel:${p}">${p.replace('+30','+30 ')}</a>`).join('')}</div></li></ol><p class="note">${t('gBeta')}</p>`;
+ mb.innerHTML=h;ov.classList.add('open');document.getElementById('x').focus();
+}
+const closeM=()=>ov.classList.remove('open');
+document.getElementById('x').onclick=closeM;
+ov.addEventListener('click',e=>{if(e.target===ov)closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* router */
+const NAV=[['donate','nHelp'],['catalog','nDogs'],['shelter','nMission'],['faq','nFaq'],['contact','nContact']];
+let cur=null;
+function render(){
+ let h=location.hash.slice(1)||'dogs';if(h==='donate')h='help';let jump=null;if(h==='calendar'){h='help';jump='cal'}if(h==='shelter')h='mission';
+ let view=h.startsWith('dog-')?'dog':(['mission','help','faq','contact'].includes(h)?h:'home');
+ cur=view==='dog'?DOGS.find(d=>'dog-'+d.slug===h):null;
+ if(view==='dog'&&!cur)view='home';
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ document.getElementById('nav').innerHTML=NAV.map(([k,s])=>`<a href="#${k}" class="${(view===k||(k==='donate'&&view==='help')||(k==='shelter'&&view==='mission')||(k==='catalog'&&(view==='home'||view==='dog')))?'on':''}">${t(s)}</a>`).join('');
+ app.innerHTML=view==='home'?home():view==='dog'?dogPage(cur):view==='mission'?mission():view==='help'?help():view==='faq'?faq():contact();
+ document.title=(cur?tx(cur.name)+' · ':'')+t('name');
+ document.body.classList.toggle('hasSticky',view==='dog'&&cur.status!=='adopted');
+ if(jump){const c=document.getElementById(jump);c&&c.scrollIntoView()}else if(h==='catalog'){const c=document.getElementById('catalog');c&&c.scrollIntoView()}else if(!filtering)window.scrollTo(0,0);
+}
+let filtering=false;
+window.addEventListener('hashchange',render);
+app.addEventListener('click',e=>{
+ const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;filtering=true;const y=scrollY;render();scrollTo(0,y);filtering=false;return}
+ const fv=e.target.closest('[data-fav]');if(fv){e.preventDefault();toggleFav(fv.dataset.fav);toast(isFav(fv.dataset.fav)?'♥ '+t('saved'):t('favs')+' −1');const y=scrollY;filtering=true;render();scrollTo(0,y);filtering=false;return}
+ const sh=e.target.closest('[data-share]');if(sh&&cur){const u=link(cur),msg=t('shareMsg',tx(cur.name));
+  if(navigator.share){navigator.share({title:tx(cur.name),text:msg,url:u}).catch(()=>{});return}
+  try{navigator.clipboard.writeText(u).then(()=>toast(t('linkCopied')),()=>toast(u))}catch(err){toast(u)}return}
+ const m=e.target.closest('[data-m]');if(m&&cur){openM(m.dataset.m,cur);return}
+ const th=e.target.closest('.thumbs button');if(th&&cur){document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('on',b===th));document.getElementById('mainPh').innerHTML=ph(cur,'sq main',+th.dataset.i,1);return}
+});
+document.body.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(!q)return;const box=q.closest('.qty'),card=q.closest('.pp');const n=Math.min(50,Math.max(1,(+box.dataset.n)+(+q.dataset.q)));box.dataset.n=n;box.querySelector('.qn').textContent=n;box.querySelector('.qt').textContent=t('bagTotal',n*BAG_PRICE);card.querySelector('.qh').textContent=t('bagHow',n*BAG_PRICE)});
+document.body.addEventListener('click',e=>{const c=e.target.closest('.copy');if(!c)return;
+ const done=()=>{c.textContent=t('copied');c.classList.add('ok');setTimeout(()=>{c.textContent=t('copy');c.classList.remove('ok')},1800)};
+ try{navigator.clipboard.writeText(c.dataset.c).then(done,()=>{})}catch(err){}});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('fak-lang',L)}catch(e){};const y=scrollY;filtering=true;render();scrollTo(0,y);filtering=false;if(ov.classList.contains('open'))closeM()});
+render();
+}
+</script>
+</body>
+</html>
