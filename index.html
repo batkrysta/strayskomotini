@@ -452,7 +452,7 @@ hIntro:['Αυτά τα σκυλιά εγκαταλείφθηκαν, τραυμα
 };
 
 /* ================= ENGINE ================= */
-let L='el';try{L=localStorage.getItem('fak-lang')||'el'}catch(e){}
+let L='el';try{L=localStorage.getItem('fak-lang')||'el'}catch(e){}{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='el'){L=q;try{localStorage.setItem('fak-lang',L)}catch(e){}}}
 const li=()=>L==='el'?0:1;
 const t=(k,n)=>{const v=T[k];const s=v?v[li()]:k;return n==null?s:s.replace('{n}',n)};
 const tx=a=>Array.isArray(a)?(a[li()]||a[0]||''):(a||'');
