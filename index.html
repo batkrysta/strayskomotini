@@ -491,7 +491,7 @@ function home(){
  <div class="wrap"><div><h1>${t('name')}</h1><p style="font-size:21px;font-weight:800">${t('tagline')}</p><p>${t('intro')}</p><p class="dream">${t('dream')}</p>
  <div class="ctaRow"><a class="btn" href="#catalog"><svg><use href="#paw"/></svg>${t('meet')}</a><a class="btn ghost" href="#help"><svg><use href="#heart"/></svg>${t('helpUs')}</a></div></div>
  <div class="heroPups">${hp.map(d=>ph(d)).join('')}</div></div></section>
- <section class="band" id="catalog"><div class="wrap">
+ <section class="band" id="dogGrid"><div class="wrap">
  <div class="catHead"><div><h2>${t('stars')}</h2><p style="margin:0;color:var(--soft)">${t('tapDog')}</p><p style="margin:4px 0 0;font-weight:800;color:var(--coral)">${t('moreSoon')}</p></div></div>
  <div class="chips">${FILTERS.map(([k])=>`<button class="chip${k===filt?' on':''}" data-f="${k}">${t(k)}</button>`).join('')}</div>
  ${list.length?`<div class="mosaic">${list.map(bubble).join('')}</div>`:`<p class="empty">${t(filt==='favs'?'noFavs':'noMatch')}</p>`}
