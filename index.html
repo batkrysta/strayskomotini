@@ -38,7 +38,7 @@ nav a{text-decoration:none;padding:9px 13px;border-radius:99px;font-weight:700;f
 nav a:hover,nav a.on{background:var(--sun);color:var(--sunInk)}
 .lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
 .lang button{border:0;background:none;color:var(--ink);padding:6px 12px;font-weight:800;font-size:14px;min-height:36px}
-.lang button.on{background:var(--ink);color:var(--bg)}
+.lang button.on{background:var(--ink);color:var(--bg)}.lang button{display:inline-flex;align-items:center;gap:6px}.lang .flag{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
 /* hero */
 .hero{background:var(--sun);color:var(--sunInk);position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(28px,4vw,56px)}
@@ -251,13 +251,13 @@ footer a{font-weight:800}
   <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffcf4a"/><use href="#paw" x="7" y="7" width="26" height="26" style="color:#2b1d14"/></svg>
   <span data-t="name"></span></a>
  <nav id="nav"></nav>
- <div class="lang" role="group" aria-label="Language"><button data-l="el">ΕΛ</button><button data-l="en">EN</button></div>
+ <div class="lang" role="group" aria-label="Language"><button data-l="el" title="Ελληνικά"><svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><g fill="#fff"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg><span>ΕΛ</span></button><button data-l="en" title="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button></div>
 </div></header>
 
 <main id="app"></main>
 
 <footer><div class="wrap">
- <div><b style="font-family:Comfortaa,sans-serif;font-size:19px" data-t="love"></b><br><span data-t="phonesLbl"></span> <span class="phones">+30 697 777 4571 · +30 693 488 8165</span></div>
+ <div><b style="font-family:Comfortaa,sans-serif;font-size:19px" data-t="love"></b></div>
  <div class="soc">
   <a href="https://www.instagram.com/filoi_adespoton_komotini" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
   <a href="https://www.tiktok.com/@filloiadespotonkomotinis" aria-label="TikTok"><svg><use href="#tt"/></svg></a>
@@ -271,7 +271,9 @@ footer a{font-weight:800}
 <script>
 {
 /* ================= SETTINGS — edit here ================= */
-const PHONES=['+306977774571','+306934888165'];
+const PHX=['1754777796','5618884396']; // volunteer phones, digits reversed so bots can't read them; shown only in the 'I'm interested' popup
+const phones=()=>PHX.map(s=>'+30'+s.split('').reverse().join(''));
+const latin=d=>String(d.name[1]||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9 ]/g,'');
 const SHOW_CAL=false; // calendar card hidden until the calendar is confirmed
 const CAL_FORM='https://tally.so/r/e5EqJE';
 const INTEREST_FORM='https://forms.gle/Hcfqc67tQA3UZGei6';
@@ -281,8 +283,8 @@ const PAYPAL='https://www.paypal.com/donate/?hosted_button_id=BC23WCXNKN78W'; //
 const BAG_PRICE=20; // € for one bag of food
 const BAG_PHOTO='images/bag-dog.webp';
 const MONTHLY_PHOTO='images/monthly.webp'; // paste the GoFundMe link here when it is live
-const FOOD={holder:'ΜΟΥΧΤΑΡΗ ΑΝΤΙΓΟΝΗ / MOUCHTARI ANTIGONI',accounts:[['Piraeus Bank','GR6601723570005357083347167'],['Eurobank','GR8502601400000160200421645'],[['IRIS (μόνο για Ελλάδα)','IRIS (Greece only)'],'+306974311422']],shop:['Pet Shop Μουχτάρη Αντιγόνη · Φιλίππου 13, 69100 Κομοτηνή · +30 697 431 1422','Pet Shop Mouchtari Antigoni · Filippou 13, 69100 Komotini, Greece · +30 697 431 1422']};
-const MEDS={holder:'AMET TZOSKOYN / AMET TZOSKOUN',accounts:[['Piraeus Bank','GR6501711920006192147208489'],[['Εθνική Τράπεζα','National Bank of Greece'],'GR2301100770000007787462220'],[['IRIS (μόνο για Ελλάδα)','IRIS (Greece only)'],'+306907528468']],shop:['Pet Shop Farmalin · Εγνατίας 149, 69100 Κομοτηνή · +30 690 752 8468','Pet Shop Farmalin · Egnatias 149, 69100 Komotini, Greece · +30 690 752 8468']};
+const FOOD={holder:'MOUCHTARI ANTIGONI',accounts:[['Piraeus Bank','GR6601723570005357083347167'],['Eurobank','GR8502601400000160200421645'],[['IRIS (μόνο για Ελλάδα)','IRIS (Greece only)'],'+306974311422']],shop:['Pet Shop Μουχτάρη Αντιγόνη · Φιλίππου 13, 69100 Κομοτηνή · +30 697 431 1422','Pet Shop Mouchtari Antigoni · Filippou 13, 69100 Komotini, Greece · +30 697 431 1422']};
+const MEDS={holder:'AMET TZOSKOUN',accounts:[['Piraeus Bank','GR6501711920006192147208489'],[['Εθνική Τράπεζα','National Bank of Greece'],'GR2301100770000007787462220'],[['IRIS (μόνο για Ελλάδα)','IRIS (Greece only)'],'+306907528468']],shop:['Pet Shop Farmalin · Εγνατίας 149, 69100 Κομοτηνή · +30 690 752 8468','Pet Shop Farmalin · Egnatias 149, 69100 Komotini, Greece · +30 690 752 8468']};
 
 /* ================= THE DOGS — one line per dog =================
  order: smaller number = higher on the page. top:true = big bubble, always first.
@@ -363,7 +365,7 @@ const T={
  photoSoon:['Οι φωτογραφίες έρχονται σύντομα','Photos coming soon'],videoT:['Δες τον/την σε βίντεο','See them on video'],videoSoon:['Το βίντεο έρχεται σύντομα','Video coming soon'],
  aInterest:['Με ενδιαφέρει!','I\'m interested!'],aFood:['Στείλε ένα σακί τροφή','Send a bag of food'],aTreat:['Βοήθησε στη θεραπεία','Help with treatment'],aGod:['Γίνε νονός / νονά','Become a godparent'],
  treatGoal:['Στόχος: €{n}','Goal: €{n}'],
- love:['Η αγάπη είναι η μόνη λύση | Love is the only solution','Love is the only solution | Η αγάπη είναι η μόνη λύση'],phonesLbl:['Τηλέφωνα επικοινωνίας:','Phone numbers:'],
+ love:['Η αγάπη είναι η μόνη λύση | Love is the only solution','Love is the only solution'],phonesLbl:['Τηλέφωνα επικοινωνίας:','Phone numbers:'],
  copy:['Αντιγραφή','Copy'],copied:['Αντιγράφηκε!','Copied!'],
  ref:['Αιτιολογία κατάθεσης','Payment description'],holder:['Δικαιούχος','Account holder'],dropoff:['Ή φέρε τροφή απευθείας εδώ:','Or drop food off directly here:'],
  verify:['Παρακαλούμε επιβεβαιώστε τα στοιχεία μαζί μας πριν στείλετε χρήματα.','Please confirm the details with us before sending money.'],
@@ -383,10 +385,10 @@ const T={
  gText:['Μέχρι να βρει σπίτι, μπορείς να είσαι η οικογένεια αυτού του σκυλιού από μακριά: ένα μικρό μηνιαίο ποσό που καλύπτει τροφή και φροντίδα.','Until they find a home, you can be their family from afar: a small monthly amount that covers food and care.'],
  gS1:['Διάλεξε ένα ποσό που σου ταιριάζει, για όσους μήνες θέλεις.','Choose an amount that suits you, for as many months as you like.'],
  gS2:['Στο e-banking σου φτιάξε πάγια εντολή (μηνιαία μεταφορά) προς έναν λογαριασμό τροφής, με αιτιολογία:','In your e-banking, set up a standing order (monthly transfer) to one of the food accounts, with the description:'],
- gS3:['Στείλε μας ένα μήνυμα ή πάρε τηλέφωνο, για να σε ευχαριστήσουμε και να σου στέλνουμε νέα και φωτογραφίες κάθε μήνα!','Send us a message or call, so we can thank you and send you news and photos every month!'],
+ gS3:['Στείλε μας ένα μήνυμα από τη φόρμα επικοινωνίας, για να σε ευχαριστήσουμε και να σου στέλνουμε νέα και φωτογραφίες κάθε μήνα!','Send us a message through the contact form, so we can thank you and send you news and photos every month!'],
  gTiers:['€10 / μήνα','€20 / μήνα','€30 / μήνα'],gTiersEn:['€10 / month','€20 / month','€30 / month'],
  gBeta:['Το πρόγραμμα νονών ξεκινά τώρα — πες μας τη γνώμη σου!','The godparent programme is just starting — tell us what you think!'],
- refFood:['ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ – {n}','FOR FRIENDS OF STRAYS OF KOMOTINI – {n}'],refMed:['ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ – Θεραπεία {n}','FOR FRIENDS OF STRAYS OF KOMOTINI – Treatment {n}'],refGod:['ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ – Νονός {n}','FOR FRIENDS OF STRAYS OF KOMOTINI – Godparent {n}'],
+ refFood:['FILOI ADESPOTON KOMOTINI - {n}','FILOI ADESPOTON KOMOTINI - {n}'],refMed:['FILOI ADESPOTON KOMOTINI - THERAPEIA {n}','FILOI ADESPOTON KOMOTINI - TREATMENT {n}'],refGod:['FILOI ADESPOTON KOMOTINI - NONOS {n}','FILOI ADESPOTON KOMOTINI - GODPARENT {n}'],
  // strip on home
  s1t:['Υιοθέτησε','Adopt'],s1:['Δώσε σε ένα σκυλάκι τον καναπέ που του αξίζει — και άνοιξε χώρο για ένα άρρωστο αδέσποτο.','Give a dog the couch they deserve — and free up space for a sick stray.'],
  s2t:['Τάισε','Feed'],s2:['Στείλε ένα σακί τροφή ή φάρμακα. Κάθε δωρεά μετράει.','Send a bag of food or medicine. Every donation counts.'],
@@ -410,12 +412,12 @@ const T={
  wEnd:['Θέλουμε να κάνουμε πραγματικές αλλαγές, για ένα καλύτερο αύριο — για αυτά και για όσα θα έρθουν.','We want to make real changes for a better future — for them, and for the ones still to come.'],
  // help
  descLbl:['Αντίγραψε την αιτιολογία (υποχρεωτικό)','Copy the description (required)'],
- descVal:['ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ','FRIENDS OF STRAYS OF KOMOTINI'],
+ descVal:['FILOI ADESPOTON KOMOTINI','FILOI ADESPOTON KOMOTINI'],
  introName:['Φίλοι Αδέσποτων Κομοτηνής','Friends of Strays Komotini'],
  introTxt:['Είμαστε μια μικρή ομάδα εθελοντών που φροντίζει τα αδέσποτα της Κομοτηνής, στη Βόρεια Ελλάδα. 🐾','We are a small team of volunteers caring for the strays of Komotini, in Northern Greece. 🐾'],
  introTrust:['Οι δωρεές σου πάνε κατευθείαν στα pet shop που ταΐζουν και θεραπεύουν τα ζωάκια μας.','Your donation goes straight to the pet shops that feed and treat our animals.'],
  hT:['Βοηθήστε μας να τα βοηθήσουμε!','Help us help them!'],
- calT:['Ημερολόγιο 2027','Calendar 2027'],calTxt:['12 μήνες με τα σκυλάκια μας, με ένα όμορφο απόφθεγμα για κάθε μήνα. Ένα δώρο για εσένα ή για κάποιον που αγαπάς.','12 months with our dogs, and a lovely quote for every month. A gift for you or for someone you love.'],calPrice:['12€ το ένα · 2 για 20€','€12 each · 2 for €20'],calNote:['Όλα τα έσοδα πηγαίνουν σε τροφή και θεραπείες για τα σκυλάκια και γατάκια του καταφυγίου.','All proceeds go to food and treatments for the shelter\'s dogs and cats.'],calBtn:['Κράτησε το δικό σου','Reserve yours'],calHow:['Συμπλήρωσε τη φόρμα και θα σου δείξει πώς να πληρώσεις. Παραλαβή στην Κομοτηνή ή αποστολή σε όλη την Ελλάδα.','Fill in the form and it will show you how to pay. Pickup in Komotini or delivery anywhere in Greece.'],hFood:['Δώρισε τροφή','Donate to feed'],hFoodIntro:['Οι δωρεές πηγαίνουν απευθείας στο pet shop της Αντιγόνης Μουχτάρη, που μας παραχωρεί την τροφή για τα αδέσποτα ζωάκια.','Donations go directly to the pet shop of Antigoni Mouchtari, which provides food for our strays and rescues.'],hRefFood:['Απαραίτητο: γράψτε στην αιτιολογία κατάθεσης «ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ». Αλλιώς το pet shop δεν θα ξέρει για ποιον είναι η δωρεά και δεν θα πάει στον λογαριασμό μας.','Description is required: please write "FOR FRIENDS OF STRAYS OF KOMOTINI". Otherwise the pet shop won\'t know who the donation is for, and it won\'t go to our tab.'],irisNote:['Για μεταφορά με IRIS, ενημερώστε μας με μήνυμα στο {n} για τη μεταφορά σας (με την αιτιολογία ΦΙΛΟΙ ΑΔΕΣΠΟΤΩΝ ΚΟΜΟΤΗΝΗΣ).','If you send via IRIS, please let us know with a message to {n} (with the description FRIENDS OF STRAYS OF KOMOTINI).'],hMeds:['Δωρεά για ειδική τροφή και θεραπείες','Donate for special food and treatments'],hMedsIntro:['Οι δωρεές πηγαίνουν απευθείας στο Pet Shop Farmalin του Τζοσκούν Αχμέτ, όπου αγοράζονται τα φάρμακα για τα αδέσποτα ζωάκια μας.','Donations go directly to the pet shop Farmalin by Amet Tzoskoyn, which provides meds and treatments for our strays and rescues.'],hMedsNote:['Για τις θεραπείες και την ειδική τροφή που δεν καλύπτει ο Δήμος — και είναι πολλές.','For the treatments and special food that the municipality doesn\'t cover — and there are many.'],
+ calT:['Ημερολόγιο 2027','Calendar 2027'],calTxt:['12 μήνες με τα σκυλάκια μας, με ένα όμορφο απόφθεγμα για κάθε μήνα. Ένα δώρο για εσένα ή για κάποιον που αγαπάς.','12 months with our dogs, and a lovely quote for every month. A gift for you or for someone you love.'],calPrice:['12€ το ένα · 2 για 20€','€12 each · 2 for €20'],calNote:['Όλα τα έσοδα πηγαίνουν σε τροφή και θεραπείες για τα σκυλάκια και γατάκια του καταφυγίου.','All proceeds go to food and treatments for the shelter\'s dogs and cats.'],calBtn:['Κράτησε το δικό σου','Reserve yours'],calHow:['Συμπλήρωσε τη φόρμα και θα σου δείξει πώς να πληρώσεις. Παραλαβή στην Κομοτηνή ή αποστολή σε όλη την Ελλάδα.','Fill in the form and it will show you how to pay. Pickup in Komotini or delivery anywhere in Greece.'],hFood:['Δώρισε τροφή','Donate to feed'],hFoodIntro:['Οι δωρεές πηγαίνουν απευθείας στο pet shop της Αντιγόνης Μουχτάρη, που μας παραχωρεί την τροφή για τα αδέσποτα ζωάκια.','Donations go directly to the pet shop of Antigoni Mouchtari, which provides food for our strays and rescues.'],hRefFood:['Απαραίτητο: γράψτε στην αιτιολογία κατάθεσης «FILOI ADESPOTON KOMOTINI» (με λατινικούς χαρακτήρες). Αλλιώς το pet shop δεν θα ξέρει για ποιον είναι η δωρεά και δεν θα πάει στον λογαριασμό μας.','Description is required: please write "FILOI ADESPOTON KOMOTINI". Otherwise the pet shop won\'t know who the donation is for, and it won\'t go to our tab.'],irisNote:['Για μεταφορά με IRIS, ενημερώστε μας με μήνυμα στο {n} για τη μεταφορά σας (με την αιτιολογία FILOI ADESPOTON KOMOTINI).','If you send via IRIS, please let us know with a message to {n} (with the description FILOI ADESPOTON KOMOTINI).'],hMeds:['Δωρεά για ειδική τροφή και θεραπείες','Donate for special food and treatments'],hMedsIntro:['Οι δωρεές πηγαίνουν απευθείας στο Pet Shop Farmalin του Τζοσκούν Αχμέτ, όπου αγοράζονται τα φάρμακα για τα αδέσποτα ζωάκια μας.','Donations go directly to the pet shop Farmalin by Amet Tzoskoyn, which provides meds and treatments for our strays and rescues.'],hMedsNote:['Για τις θεραπείες και την ειδική τροφή που δεν καλύπτει ο Δήμος — και είναι πολλές.','For the treatments and special food that the municipality doesn\'t cover — and there are many.'],
  hRef:['Γράψτε στην αιτιολογία κατάθεσης: «Φίλοι Αδέσποτων Κομοτηνής»','Description (required): "Filoi adespoton Komotini" or "Friends of strays Komotini"'],
  hGodT:['Γίνε νονός ή νονά ενός σκυλιού','Become a dog\'s godparent'],hGod:['Διάλεξε ένα σκυλάκι από τον κατάλογο και πάτησε «Γίνε νονός / νονά» στη σελίδα του.','Pick a dog from the catalogue and tap "Become a godparent" on their page.'],
  // faq
@@ -449,7 +451,7 @@ hIntro:['Αυτά τα σκυλιά εγκαταλείφθηκαν, τραυμα
  gpFeed:['Τάισέ με για τους επόμενους','Feed me for the next'],gpMonths:['μήνες','months'],gpOnceTxt:['Στο PayPal διάλεξε «One-Time», μετά «Other» και γράψε {n}.','On PayPal choose "One-Time", then "Other" and type {n}.'],
  gpTell:['3. Στείλε μας μήνυμα για να σου στείλουμε το σήμα σου:','3. Send us a message so we can send you your badge:'],
  gpMsg:['Γεια σας! Έκανα δωρεά για να γίνω {n}. Το όνομά μου είναι: ','Hi! I donated to become {n}. My name is: '],
- gpSms:['Στείλε SMS','Send SMS'],gpPickFirst:['Διάλεξε πρώτα ένα σκυλάκι για να δεις το σήμα σου.','Choose a dog first to see your badge.'],
+ gpSms:['Στείλε SMS','Send SMS'],waMsg:['Γεια σας! Ενδιαφέρομαι για {n} που είδα στο strayskomotini.org.','Hi! I am interested in {n}, whom I saw on strayskomotini.org.'],gpPickFirst:['Διάλεξε πρώτα ένα σκυλάκι για να δεις το σήμα σου.','Choose a dog first to see your badge.'],
  cT:['Επικοινωνία','Contact'],cText:['Πάρτε μας τηλέφωνο ή συμπληρώστε την φόρμα επικοινωνίας.','Call us or fill in the contact form.'],openForm:['Άνοιξε τη φόρμα','Open the form']
 };
 
@@ -551,7 +553,7 @@ function mission(){
  </div></section>`;
 }
 
-const ibans=(o,ref)=>`<p class="note">${t('hRefFood')}</p>${o.accounts.map(([b,i])=>`<div class="iban"><span><small>${esc(tx(b))}</small>${esc(i)}</span><button class="copy" data-c="${esc(i)}">${t('copy')}</button></div>`).join('')}<div class="iban desc"><span><small>${t('descLbl')}</small>${t('descVal')}</span><button class="copy" data-c="${t('descVal')}">${t('copy')}</button></div>
+const ibans=(o,ref)=>`<p class="note">${t('hRefFood')}</p>${(L==='el'?o.accounts:o.accounts.filter(a=>!/IRIS/.test(JSON.stringify(a[0])))).map(([b,i])=>`<div class="iban"><span><small>${esc(tx(b))}</small>${esc(i)}</span><button class="copy" data-c="${esc(i)}">${t('copy')}</button></div>`).join('')}<div class="iban desc"><span><small>${t('descLbl')}</small>${t('descVal')}</span><button class="copy" data-c="${t('descVal')}">${t('copy')}</button></div>
  <p><b>${t('holder')}:</b> ${esc(o.holder)}</p>${ref?`<div class="iban"><span><small>${t('ref')}</small>${esc(ref)}</span><button class="copy" data-c="${esc(ref)}">${t('copy')}</button></div>`:''}`;
 
 const ppCard=(title,price,how,icon,photo,qty)=>`<div class="pp">${photo?`<img src="${photo}" alt="" loading="lazy">`:`<span class="ico"><svg><use href="#${icon}"/></svg></span>`}<div><h3>${title}</h3><p class="ppPrice">${price}</p>${qty?`<p class="bagNote">${t('bagNote')}</p><div class="qty" data-n="1"><span>${t('bags')}</span><button type="button" data-q="-1" aria-label="−">−</button><b class="qn">1</b><button type="button" data-q="1" aria-label="+">+</button><span class="qt">${t('bagTotal',BAG_PRICE)}</span></div><p class="qh">${t('bagHow',BAG_PRICE)}</p>`:`<p>${how}</p>`}<a class="btn coral" href="${PAYPAL}">${t('ppBtn')}</a></div></div>`;
@@ -572,7 +574,7 @@ function godBox(fixed){
   <div class="seg wide">${['month','once'].map(m=>`<button type="button" data-gmode="${m}" class="${G.mode===m?'on':''}">${t(m==='month'?'gpMonthly':'gpOnce')}</button>`).join('')}</div>
   ${G.mode==='month'?`<p>${t('gpMonthlyTxt',BAG_PRICE)}</p>`:`<div class="qty"><span>${t('gpFeed')}</span><button type="button" data-gm="-1">−</button><b class="qn">${G.months}</b><button type="button" data-gm="1">+</button><span>${t('gpMonths')}</span><span class="qt">${t('bagTotal',total)}</span></div><p>${t('gpOnceTxt',total)}</p>`}
   <a class="btn coral" href="${PAYPAL}">${t('ppBtn')}</a>
-  ${d?`<h3 style="margin-top:20px">${t('gpTell')}</h3><div class="iban"><span>${esc(msg)}…</span><button class="copy" data-c="${esc(msg)}">${t('copy')}</button></div><div class="ctaRow">${PHONES.map(p=>`<a class="btn ghost" href="sms:${p}?body=${encodeURIComponent(msg)}">${t('gpSms')} · ${p.replace('+30','+30 ')}</a>`).join('')}</div>`:''}
+  ${d?`<h3 style="margin-top:20px">${t('gpTell')}</h3><div class="iban"><span>${esc(msg)}…</span><button class="copy" data-c="${esc(msg)}">${t('copy')}</button></div><div class="ctaRow"><a class="btn ghost" href="${CONTACT_FORM.replace('?embedded=true','')}">${t('openForm')}</a></div>`:''}
  </div>`;
 }
 function rerenderGod(box){const f=box.dataset.fixed;box.outerHTML=godBox(f?DOGS.find(x=>x.slug===f):null)}
@@ -585,8 +587,8 @@ function help(){return `<section class="band" style="padding-top:clamp(18px,3vw,
  <div class="acc" id="cal"><div class="calCard"><div class="calMock"><span class="calNail"></span><span class="calStr" style="transform:rotate(62deg)"></span><span class="calStr" style="transform:rotate(-62deg)"></span><div class="calRings"></div><div class="calPage"><img class="cov" src="images/calendar-cover.webp" alt="${t('calT')}"><div class="fade"></div><img class="lg" src="images/logo.png" alt=""><div class="tt"><small>Calendar 2027</small><b>Ημερολόγιο 2027</b></div></div></div>
  <div><h2 style="font-size:24px">${t('calT')}</h2><p>${t('calTxt')}</p><p class="calPrice">${t('calPrice')}</p><a class="btn coral" href="${CAL_FORM}" target="_blank" rel="noopener">${t('calBtn')}</a><p style="margin-top:14px">${t('calHow')}</p><p><i>${t('calNote')}</i></p></div></div></div>`:''}
  <div class="acc2">
- <div class="acc bold"><h2 style="font-size:24px">${t('hFood')}</h2><p>${t('hFoodIntro')}</p>${ibans(FOOD)}<p>${t('irisNote','+30 697 431 1422')}</p><p>📍 ${esc(tx(FOOD.shop))}</p></div>
- <div class="acc bold"><h2 style="font-size:24px">${t('hMeds')}</h2><p>${t('hMedsNote')}</p><p>${t('hMedsIntro')}</p>${ibans(MEDS)}<p>${t('irisNote','+30 690 752 8468')}</p><p>📍 ${esc(tx(MEDS.shop))}</p></div>
+ <div class="acc bold"><h2 style="font-size:24px">${t('hFood')}</h2><p>${t('hFoodIntro')}</p>${ibans(FOOD)}${L==='el'?`<p>${t('irisNote','+30 697 431 1422')}</p>`:''}<p>📍 ${esc(tx(FOOD.shop))}</p></div>
+ <div class="acc bold"><h2 style="font-size:24px">${t('hMeds')}</h2><p>${t('hMedsNote')}</p><p>${t('hMedsIntro')}</p>${ibans(MEDS)}${L==='el'?`<p>${t('irisNote','+30 690 752 8468')}</p>`:''}<p>📍 ${esc(tx(MEDS.shop))}</p></div>
  </div>
  <div class="acc"><h2 style="font-size:24px">${t('ppT')}</h2><p>${t('ppText')}</p>${ppCard(t('bagT'),t('bagPrice',BAG_PRICE),'','bowl',BAG_PHOTO,1)}<p style="margin:14px 0 0">${t('tellUs')}</p></div>
  <div class="acc" id="gp"><h2 style="font-size:24px">${t('gpT')}</h2><p>${t('gpIntro')}</p>${godBox(null)}</div>
@@ -596,17 +598,17 @@ function help(){return `<section class="band" style="padding-top:clamp(18px,3vw,
 function faq(){return `<section class="band"><div class="wrap" style="max-width:860px"><h1>${t('nFaq')}</h1>${[1,2,3,4].map(i=>`<details${i===1?' open':''}><summary>${t('q'+i)}</summary><p>${t('a'+i)}</p></details>`).join('')}</div></section>`}
 
 function contact(){return `<section class="band"><div class="wrap" style="max-width:860px"><h1>${t('cT')}</h1><p>${t('cText')}</p>
- <div class="ctaRow" style="margin-bottom:22px">${PHONES.map(p=>`<a class="btn coral" href="tel:${p}"><svg><use href="#phone"/></svg>${p.replace('+30','+30 ')}</a>`).join('')}<a class="btn ghost" href="${CONTACT_FORM.replace('?embedded=true','')}">${t('openForm')}</a></div>
+ <div class="ctaRow" style="margin-bottom:22px"><a class="btn coral" href="${CONTACT_FORM.replace('?embedded=true','')}">${t('openForm')}</a></div>
  <iframe class="form" src="${CONTACT_FORM}" title="${t('cT')}" loading="lazy"></iframe></div></section>`}
 
 /* modals */
 const ov=document.getElementById('ov'),mb=document.getElementById('mbody');
 function openM(kind,d){
  const n=esc(tx(d.name));let h='';
- if(kind==='interest')h=`<h2>${t('iTitle',n)}</h2><p>${t('iText')}</p><div class="ctaRow">${PHONES.map(p=>`<a class="btn coral" href="tel:${p}"><svg><use href="#phone"/></svg>${p.replace('+30','+30 ')}</a>`).join('')}</div><div class="ctaRow"><a class="btn" href="${INTEREST_FORM}">${t('form')}</a></div>`;
- if(kind==='food')h=`<h2>${t('fdTitle',n)}</h2>${ppCard(t('bagDog'),t('bagPrice',BAG_PRICE),'','bowl',BAG_PHOTO,1)}<p>${t('tellUs')}</p><h3 style="margin-top:22px">${t('orBank')}</h3><p>${t('fdText')}</p>${ibans(FOOD,t('refFood',tx(d.name)))}<p>${t('irisNote','+30 697 431 1422')}</p><p>${t('dropoff')}<br>📍 ${esc(tx(FOOD.shop))}</p><p><i>${t('verify')}</i></p>`;
- if(kind==='treat')h=`<h2>${t('trTitle',n)}</h2>${d.treat?`<div class="goal"><b>${esc(tx(d.treat.txt))}</b>${d.treat.goal?`<br>${t('treatGoal',d.treat.goal)}`:''}</div>`:''}<p>${t('trText')}</p>${ibans(MEDS,t('refMed',tx(d.name)))}<p>${t('irisNote','+30 690 752 8468')}</p><p>📍 ${esc(tx(MEDS.shop))}</p><p><i>${t('verify')}</i></p>`;
- if(kind==='god')h=`<h2>${t('gTitle',n)}</h2><p>${t('gpIntro')}</p>${godBox(d)}<h3 style="margin-top:22px">${t('orOrder')}</h3><ol class="steps"><li>${t('gS1')}<div class="tiers">${(L==='el'?T.gTiers:T.gTiersEn).map(x=>`<span>${x}</span>`).join('')}</div></li><li>${t('gS2')}${ibans(FOOD,t('refGod',tx(d.name)))}</li><li>${t('gS3')}<div class="ctaRow">${PHONES.map(p=>`<a class="btn coral" href="tel:${p}">${p.replace('+30','+30 ')}</a>`).join('')}</div></li></ol><p class="note">${t('gBeta')}</p>`;
+ if(kind==='interest')h=`<h2>${t('iTitle',n)}</h2><p>${t('iText')}</p><div class="ctaRow">${phones().map(p=>`<a class="btn coral" href="tel:${p}"><svg><use href="#phone"/></svg>${p.replace('+30','+30 ')}</a><a class="btn ghost" href="https://wa.me/${p.slice(1)}?text=${encodeURIComponent(t('waMsg',tx(d.name)))}" target="_blank" rel="noopener">WhatsApp</a>`).join('')}</div><div class="ctaRow"><a class="btn" href="${INTEREST_FORM}">${t('form')}</a></div>`;
+ if(kind==='food')h=`<h2>${t('fdTitle',n)}</h2>${ppCard(t('bagDog'),t('bagPrice',BAG_PRICE),'','bowl',BAG_PHOTO,1)}<p>${t('tellUs')}</p><h3 style="margin-top:22px">${t('orBank')}</h3><p>${t('fdText')}</p>${ibans(FOOD,t('refFood',latin(d)))}${L==='el'?`<p>${t('irisNote','+30 697 431 1422')}</p>`:''}<p>${t('dropoff')}<br>📍 ${esc(tx(FOOD.shop))}</p><p><i>${t('verify')}</i></p>`;
+ if(kind==='treat')h=`<h2>${t('trTitle',n)}</h2>${d.treat?`<div class="goal"><b>${esc(tx(d.treat.txt))}</b>${d.treat.goal?`<br>${t('treatGoal',d.treat.goal)}`:''}</div>`:''}<p>${t('trText')}</p>${ibans(MEDS,t('refMed',latin(d)))}${L==='el'?`<p>${t('irisNote','+30 690 752 8468')}</p>`:''}<p>📍 ${esc(tx(MEDS.shop))}</p><p><i>${t('verify')}</i></p>`;
+ if(kind==='god')h=`<h2>${t('gTitle',n)}</h2><p>${t('gpIntro')}</p>${godBox(d)}<h3 style="margin-top:22px">${t('orOrder')}</h3><ol class="steps"><li>${t('gS1')}<div class="tiers">${(L==='el'?T.gTiers:T.gTiersEn).map(x=>`<span>${x}</span>`).join('')}</div></li><li>${t('gS2')}${ibans(FOOD,t('refGod',latin(d)))}</li><li>${t('gS3')}<div class="ctaRow"><a class="btn coral" href="${CONTACT_FORM.replace('?embedded=true','')}">${t('openForm')}</a></div></li></ol><p class="note">${t('gBeta')}</p>`;
  mb.innerHTML=h;ov.classList.add('open');document.getElementById('x').focus();
 }
 const closeM=()=>ov.classList.remove('open');
