@@ -449,7 +449,7 @@ hIntro:['Αυτά τα σκυλιά εγκαταλείφθηκαν, τραυμα
  gpHow:['2. Πώς θέλεις να βοηθήσεις;','2. How would you like to help?'],gpMonthly:['Κάθε μήνα','Every month'],gpOnce:['Μία πληρωμή για αρκετούς μήνες','One payment for several months'],
  gpMonthlyTxt:['Στο PayPal διάλεξε «Monthly» και γράψε {n} (ένα σακί τροφή τον μήνα) ή όποιο ποσό θέλεις. Μπορείς να το σταματήσεις όποτε θέλεις.','On PayPal choose "Monthly" and type {n} (one bag of food a month) or any amount you like. You can stop it whenever you want.'],
  gpFeed:['Τάισέ με για τους επόμενους','Feed me for the next'],gpMonths:['μήνες','months'],gpOnceTxt:['Στο PayPal διάλεξε «One-Time», μετά «Other» και γράψε {n}.','On PayPal choose "One-Time", then "Other" and type {n}.'],
- gpTell:['3. Στείλε μας μήνυμα για να σου στείλουμε το σήμα σου:','3. Send us a message so we can send you your badge:'],
+ gpTell:['3. Αντίγραψε αυτό το μήνυμα και στείλ’ το μας μέσω της φόρμας επικοινωνίας, για να σου στείλουμε το σήμα σου:','3. Copy this message and send it to us through the contact form, so we can send you your badge:'],
  gpMsg:['Γεια σας! Έκανα δωρεά για να γίνω {n}. Το όνομά μου είναι: ','Hi! I donated to become {n}. My name is: '],
  gpSms:['Στείλε SMS','Send SMS'],waMsg:['Γεια σας! Ενδιαφέρομαι για {n} που είδα στο strayskomotini.org.','Hi! I am interested in {n}, whom I saw on strayskomotini.org.'],gpPickFirst:['Διάλεξε πρώτα ένα σκυλάκι για να δεις το σήμα σου.','Choose a dog first to see your badge.'],
  cT:['Επικοινωνία','Contact'],cText:['Πάρτε μας τηλέφωνο ή συμπληρώστε την φόρμα επικοινωνίας.','Call us or fill in the contact form.'],openForm:['Άνοιξε τη φόρμα','Open the form']
@@ -574,7 +574,7 @@ function godBox(fixed){
   <div class="seg wide">${['month','once'].map(m=>`<button type="button" data-gmode="${m}" class="${G.mode===m?'on':''}">${t(m==='month'?'gpMonthly':'gpOnce')}</button>`).join('')}</div>
   ${G.mode==='month'?`<p>${t('gpMonthlyTxt',BAG_PRICE)}</p>`:`<div class="qty"><span>${t('gpFeed')}</span><button type="button" data-gm="-1">−</button><b class="qn">${G.months}</b><button type="button" data-gm="1">+</button><span>${t('gpMonths')}</span><span class="qt">${t('bagTotal',total)}</span></div><p>${t('gpOnceTxt',total)}</p>`}
   <a class="btn coral" href="${PAYPAL}">${t('ppBtn')}</a>
-  ${d?`<h3 style="margin-top:20px">${t('gpTell')}</h3><div class="iban"><span>${esc(msg)}…</span><button class="copy" data-c="${esc(msg)}">${t('copy')}</button></div><div class="ctaRow"><a class="btn ghost" href="${CONTACT_FORM.replace('?embedded=true','')}">${t('openForm')}</a></div>`:''}
+  ${d?`<h3 style="margin-top:20px">${t('gpTell')}</h3><div class="iban"><span>${esc(msg)}…</span><button class="copy" data-c="${esc(msg)}">${t('copy')}</button></div><div class="ctaRow"><a class="btn coral" href="${CONTACT_FORM.replace('?embedded=true','')}" target="_blank" rel="noopener">${t('openForm')}</a></div>`:''}
  </div>`;
 }
 function rerenderGod(box){const f=box.dataset.fixed;box.outerHTML=godBox(f?DOGS.find(x=>x.slug===f):null)}
