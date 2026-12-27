@@ -305,7 +305,7 @@ const DOGS=[
   story:['Αδερφάκι του Μάρκου. Εμβολιασμένος και τσιπαρισμένος.','Brother of Markos. Vaccinated and microchipped.'],photos:1,video:''},
  {slug:'markos',grown:1,ready:1,pos:'45% 40%',top:true,order:7,name:['Μάρκος','Markos'],sex:'m',size:'l',age:['νεαρός','young'],group:'young',weight:['',''],coat:'#d4a373',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['',''],
   story:['Αδερφάκι του Μάνθου.','Brother of Manthos.'],photos:1,video:''},
- {slug:'monica',ready:1,pos:'45% 25%',top:true,order:1,name:['Μόνικα','Monica'],sex:'f',size:'m',age:['9 μηνών','9 months'],group:'puppy',weight:['',''],coat:'#f0c9a0',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['',''],story:null,photos:9,video:''},
+ {slug:'monica',ready:1,pos:'45% 25%',top:true,order:1,name:['Μόνικα','Monica'],sex:'f',size:'m',age:['9 μηνών','9 months'],group:'young',weight:['',''],coat:'#f0c9a0',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['',''],story:null,photos:9,video:''},
  {slug:'eva',pos:'50% 38%',top:true,order:8,name:['Εύα','Eva'],sex:'f',size:'m',age:['',''],group:'',weight:['',''],coat:'#c79b7b',colour:['',''],good:[],waiting:0,status:'treat',quirk:['',''],treat:{goal:0,txt:['Η Εύα βρίσκεται σε θεραπεία.','Eva is currently in treatment.']},story:null,photos:1,video:''},
  {slug:'benji',ready:1,pos:'75% 45%',top:true,order:2,name:['Μπέντζι','Benji'],sex:'m',size:'l',age:['3 χρονών','3 years'],group:'adult',weight:['24 κιλά','24 kg'],coat:'#a8754d',colour:['',''],good:[],waiting:0,status:'adopt',quirk:['Αγαθός γίγαντας — ο αρχηγός, ο άρχοντας του κτήματος!','A gentle giant — the leader, lord of the estate!'],
   story:['Πάρα πολύ ήσυχος. Βρέθηκε μαζί με τα αδερφάκια του δίπλα σε έναν γκρεμό· τα αδερφάκια του υιοθετήθηκαν, ο Μπέντζι ακόμα περιμένει.','Very, very calm. He was found with his siblings next to a cliff edge; his siblings were adopted, Benji is still waiting.'],photos:1,video:''},
@@ -471,19 +471,19 @@ const tagFor=d=>{const a=[];if(d.status==='adopted')a.push(`<span class="tag sag
 const sub=d=>[d.sex?t(d.sex):'',tx(d.age)].filter(Boolean).join(' · ');
 
 let filt='all';
-const FILTERS=[['all',d=>1],['puppy',d=>d.group==='puppy'],['young',d=>d.group==='young'],['adult',d=>d.group==='adult'],['senior',d=>d.group==='senior'],['small',d=>d.size==='s'],['medium',d=>d.size==='m'],['large',d=>d.size==='l'],['longest',d=>d.waiting>=2]];
+const FILTERS=[['all',d=>1],['young',d=>d.group==='young'],['adult',d=>d.group==='adult'],['senior',d=>d.group==='senior'],['small',d=>d.size==='s'],['medium',d=>d.size==='m'],['large',d=>d.size==='l']];
 
 /* favourites — kept in this visitor's browser only */
 let FAV=[];try{FAV=JSON.parse(localStorage.getItem('fak-favs')||'[]')}catch(e){}
 const isFav=s=>FAV.includes(s);
 function toggleFav(s){FAV=isFav(s)?FAV.filter(x=>x!==s):FAV.concat(s);try{localStorage.setItem('fak-favs',JSON.stringify(FAV))}catch(e){}}
-FILTERS.push(['favs',d=>isFav(d.slug)]);
+
 const toastEl=document.getElementById('toast');
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.k);toast.k=setTimeout(()=>toastEl.classList.remove('show'),1800)};
 const favBtn=d=>`<button class="fav${isFav(d.slug)?' on':''}" data-fav="${d.slug}" aria-pressed="${isFav(d.slug)}" aria-label="${t('save')}"><svg><use href="#heart"/></svg></button>`;
 const link=d=>location.href.split('#')[0]+'#dog-'+d.slug;
 
-function bubble(d,i){return `<div class="bubble${d.top?' big':''}" style="--i:${i||0}">${favBtn(d)}<a href="#dog-${d.slug}">${tagFor(d)}${ph(d)}<b>${esc(tx(d.name))}</b><small>${esc(sub(d))}</small></a></div>`}
+function bubble(d,i){return `<div class="bubble${d.top?' big':''}" style="--i:${i||0}"><a href="#dog-${d.slug}">${tagFor(d)}${ph(d)}<b>${esc(tx(d.name))}</b><small>${esc(sub(d))}</small></a></div>`}
 
 function home(){
  const f=FILTERS.find(x=>x[0]===filt)[1];
@@ -526,7 +526,7 @@ function dogPage(d){
    <button class="btn" data-m="food"><svg><use href="#bowl"/></svg>${t('aFood')}</button>
    ${d.status==='treat'?`<button class="btn coral" data-m="treat"><svg><use href="#pill"/></svg>${t('aTreat')}</button>`:''}
    <button class="btn sage" data-m="god"><svg><use href="#star"/></svg>${t('aGod')}</button></div>`}
-  <div class="tools"><button class="btn ghost" data-fav="${d.slug}" aria-pressed="${isFav(d.slug)}"><svg style="color:${isFav(d.slug)?'var(--coral)':'currentColor'}"><use href="#heart"/></svg>${isFav(d.slug)?t('saved'):t('save')}</button>
+  <div class="tools">
    <button class="btn ghost" data-share="1">${t('share')}</button>
    <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg',tx(d.name))+' '+link(d))}">WhatsApp</a>
    <a class="btn ghost" href="viber://forward?text=${encodeURIComponent(t('shareMsg',tx(d.name))+' '+link(d))}">Viber</a>
