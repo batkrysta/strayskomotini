@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -252,7 +252,7 @@ footer a{font-weight:800}
   <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffcf4a"/><use href="#paw" x="7" y="7" width="26" height="26" style="color:#2b1d14"/></svg>
   <span data-t="name"></span></a>
  <nav id="nav"></nav>
- <div class="lang" role="group" aria-label="Language"><button data-l="el" title="Ελληνικά"><svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><g fill="#fff"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg><span>ΕΛ</span></button><button data-l="en" title="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button></div>
+ <div class="lang" role="group" aria-label="Language"><button data-l="en" title="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button><button data-l="el" title="Ελληνικά"><svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0D5EAF"/><g fill="#fff"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg><span>ΕΛ</span></button></div>
 </div></header>
 
 <main id="app"></main>
@@ -458,7 +458,7 @@ hIntro:['Αυτά τα σκυλιά εγκαταλείφθηκαν, τραυμα
 };
 
 /* ================= ENGINE ================= */
-let L='el';try{L=localStorage.getItem('fak-lang')||'el'}catch(e){}{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='el'){L=q;try{localStorage.setItem('fak-lang',L)}catch(e){}}}
+let L='en';try{L=localStorage.getItem('fak-lang2')||'en'}catch(e){}{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='el'){L=q;try{localStorage.setItem('fak-lang2',L)}catch(e){}}}
 const li=()=>L==='el'?0:1;
 const t=(k,n)=>{const v=T[k];const s=v?v[li()]:k;return n==null?s:s.replace('{n}',n)};
 const tx=a=>Array.isArray(a)?(a[li()]||a[0]||''):(a||'');
@@ -647,7 +647,7 @@ document.body.addEventListener('click',e=>{const q=e.target.closest('[data-q]');
 document.body.addEventListener('click',e=>{const c=e.target.closest('.copy');if(!c)return;
  const done=()=>{c.textContent=t('copied');c.classList.add('ok');setTimeout(()=>{c.textContent=t('copy');c.classList.remove('ok')},1800)};
  try{navigator.clipboard.writeText(c.dataset.c).then(done,()=>{})}catch(err){}});
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('fak-lang',L)}catch(e){};const y=scrollY;filtering=true;render();scrollTo(0,y);filtering=false;if(ov.classList.contains('open'))closeM()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('fak-lang2',L)}catch(e){};const y=scrollY;filtering=true;render();scrollTo(0,y);filtering=false;if(ov.classList.contains('open'))closeM()});
 render();
 }
 </script>
